@@ -114,10 +114,21 @@ R = json.load(open("app_data/results.json")); nm = json.load(open("app_data/name
 links = [dict(supplier=r.supplier, customer=r.customer, supplierName=nm.get(r.supplier, r.supplier), customerName=nm.get(r.customer, r.customer), filingDate=r.filing_date, period=str(r.period), quote=fix(r.evidence_quote), url=r.url, sourceFiler=r.source_filer, tested=r.pair in tested) for r in ep.itertuples()]
 json.dump(dict(results=R, links=links), open(OUT / "research.json", "w"), separators=(",", ":"))
 st = pd.Series([x["st"] for x in index]).value_counts().to_dict(); screened = int(sum(x["p"] for x in index))
-meta = dict(suppliers=int(core.supplier.nunique()), customers=int(core.customer_ticker.nunique()), relationships=len(pairs), pairYears=len(core), filings=int(core.filing_url.nunique()), textConfirmed=int(sum(p["confirmed"] for p in pairs)),
-            companies=len(public), searchable=len(public), screened=screened, listedUniverse=len(index), candidateRows=len(cj), candidateSuppliers=int(pd.Series([x["supplier"] for x in cj]).nunique()), eventStudyLinks=len(links), medianPct=round(float(pd.Series([p["latestPct"] for p in pairs]).median()), 1),
-            notInNewest=int(sum(p["notInNewest"] for p in pairs)), over25=int(sum(p["latestPct"] >= 25 for p in pairs)), fyRange=[int(core.fy.min()), int(core.fy.max())], dataThrough="10-K filings filed June 2025 to November 2026",
-            industries=sorted(set(i for i in ind.values() if i)), documented=len(docs), documentedSuppliers=len({d["supplier"] for d in docs}), documentedCustomers=len({d["customer"] for d in docs}), indexCompanies=len(public), statusCounts={k: v for k, v in st.items() if k in ("verified", "documented")},
-            filingsSearched=int(len(cand)), v2Included=bool(gate.get("include_v2_verified")), v2Pairs=int(sum(p["source"] == "v2" for p in pairs)), gate=gate)
+vsup = {p["supplier"] for p in pairs}; vcus = {p["customer"] for p in pairs}; vco = vsup | vcus
+dsup = {d["supplier"] for d in docs}; dcus = {d["customer"] for d in docs}; dco = dsup | dcus
+uni_f = uni.assign(cik=uni.ticker.map(cik_of)); n_filers = int(uni_f.cik.nunique()); n_screened_f = int(uni_f[uni_f.screened == 1].cik.nunique())
+meta = dict(
+    # --- verified percentage relationships (supplier-customer pairs)
+    relationships=len(pairs), pairYears=len(core), suppliers=len(vsup), customers=len(vcus), verifiedCompanies=len(vco), companiesInBothRoles=len(vsup & vcus),
+    filings=int(core.filing_url.nunique()), textConfirmed=int(sum(p["confirmed"] for p in pairs)), v2Included=bool(gate.get("include_v2_verified")), v2Pairs=int(sum(p["source"] == "v2" for p in pairs)), textReadPairs=int(sum(p["source"] == "v2t" for p in pairs)),
+    medianPct=round(float(pd.Series([p["latestPct"] for p in pairs]).median()), 1), notInNewest=int(sum(p["notInNewest"] for p in pairs)), over25=int(sum(p["latestPct"] >= 25 for p in pairs)),
+    fyRange=[int(core.fy.min()), int(core.fy.max())], dataThrough="10-K filings filed June 2025 to November 2026", industries=sorted(set(i for i in ind.values() if i)),
+    # --- documented named-customer relationships (no percentage)
+    documented=len(docs), documentedSuppliers=len(dsup), documentedCustomers=len(dcus), documentedCompanies=len(dco), documentedOnlyCompanies=len(dco - vco),
+    # --- unverified leads (never searchable, never used in calculations)
+    candidateRows=len(cj), leadPairs=len({(x["supplier"], x["customerTicker"] or x["customer"]) for x in cj}), candidateSuppliers=int(pd.Series([x["supplier"] for x in cj]).nunique()),
+    # --- search and screening. Companies are counted as unique SEC filers, not tickers (one filer can have several share-class tickers).
+    searchable=len(public), indexCompanies=len(public), companies=len(public), screened=n_screened_f, listedUniverse=n_filers, annualReportsRead=int(len(cand)), filingsSearched=int(len(cand)),
+    eventStudyLinks=len(links), statusCounts={k: v for k, v in st.items() if k in ("verified", "documented")}, gate=gate)
 json.dump(meta, open(OUT / "meta.json", "w"), indent=1)
-print("verified pairs", len(pairs), "(v2:", meta["v2Pairs"], ") | documented", len(docs), "| leads", len(cj), "| SEARCHABLE", len(public), "| screened (own filing processed)", screened, "| listed universe", len(index), "| status", st)
+print("verified pairs", len(pairs), "| documented", len(docs), "| leads rows", len(cj), "| SEARCHABLE", len(public), "| screened filers", n_screened_f, "of", n_filers, "| annual reports read", len(cand))

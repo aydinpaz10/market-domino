@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { num } from "@/lib/format";
 import type { RoleStatus } from "@/lib/types";
 
 const SUPPLIER: Record<string, { tone: string; title: string; body: (n: string) => string }> = {
@@ -11,7 +12,7 @@ const SUPPLIER: Record<string, { tone: string; title: string; body: (n: string) 
 const CUSTOMER: Record<string, { tone: string; title: string; body: (n: string, k: number) => string }> = {
   verified: { tone: "text-ok", title: "Verified relationships", body: (n) => `Other companies disclose ${n} as a major customer in the verified set.` },
   documented: { tone: "text-brand", title: "Documented relationships only", body: (n) => `Other companies name ${n} as a customer, but without a revenue percentage we could verify.` },
-  searched_none: { tone: "text-muted", title: "No supplier disclosures found", body: (n, k) => `We searched ${k.toLocaleString()} annual reports from other companies for disclosures naming ${n} as a customer and found none. The search is partial, so this does not rule out suppliers that depend on ${n}.` },
+  searched_none: { tone: "text-muted", title: "No supplier disclosures found", body: (n, k) => `We searched ${num(k)} annual reports from other companies for disclosures naming ${n} as a customer and found none. The search is partial, so this does not rule out suppliers that depend on ${n}.` },
 };
 
 export function StatusCards({ name, ticker, ss, cs, searched }: { name: string; ticker: string; ss: RoleStatus; cs: RoleStatus; searched: number }) {

@@ -2,10 +2,12 @@
 import fs from "node:fs"; import path from "node:path";
 const D = path.join(process.cwd(), "public", "data"); const rd = (f) => JSON.parse(fs.readFileSync(path.join(D, f), "utf8"));
 const meta = rd("meta.json"), companies = rd("companies.json"), pairs = rd("pairs.json"), leads = rd("candidates.json"), research = rd("research.json"), docs = rd("documented.json"), index = rd("index.json");
+const REQUIRED_META = ["suppliers", "customers", "relationships", "documented", "searchable", "screened", "listedUniverse", "indexCompanies", "filingsSearched", "candidateRows", "textConfirmed", "fyRange", "dataThrough", "industries"];
 let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.error("FAIL:", m); } };
 const SEC = /^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\/\d+\/\d{18}\/?(?:[\w.\-]+)?$/;
 const has = (ev, p) => [p.toFixed(1), p.toFixed(1).replace(/\.0$/, ""), String(Math.round(p))].some((f) => new RegExp(`(?<![\\d.])${f.replace(".", "\\.")}(?:\\.0+)?\\s?(?:%|percent)`).test(ev));
 
+for (const k of REQUIRED_META) ok(meta[k] !== undefined && meta[k] !== null, `meta.json is stale or incomplete: missing "${k}" (re-run exposure_pilot/scripts/28_export_web_v2.py)`);
 ok(pairs.length === meta.relationships, `pairs ${pairs.length} != meta ${meta.relationships}`);
 ok(new Set(pairs.map((p) => p.supplier + ">" + p.customer)).size === pairs.length, "duplicate pairs");
 ok(companies.length === meta.companies, "company count");

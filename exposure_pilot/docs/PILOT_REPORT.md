@@ -1,5 +1,8 @@
 # Customer-Exposure Pilot: Is the data good enough to build a "Who depends on this company?" platform?
 
+> **Point-in-time report (pilot).** Figures below were correct for that phase and have been superseded. Current, reconciled numbers and definitions: [docs/STATS.md](../../docs/STATS.md).
+
+
 *Pilot report. No interface was built. The earlier event study is preserved untouched in the rest of this repository.*
 
 ## 1. Verdict

@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { num } from "@/lib/format";
 import type { FamilyRow, Research } from "@/lib/types";
 import { SecButton } from "./ui";
 
@@ -9,7 +10,7 @@ const MODE: Record<string, string> = { s2c: "Supplier news → customer stock", 
 function Forest({ rows }: { rows: FamilyRow[] }) {
   const W = 760, rowH = 40, L = 250, R = 30, T = 28; const H = T + rows.length * rowH + 34;
   const ci = rows.map((r) => { const se = Math.abs(r.slope_bp / r.t); return [r.slope_bp - 1.96 * se, r.slope_bp + 1.96 * se] as const; });
-  const lim = Math.ceil(Math.max(...ci.flat().map(Math.abs)) / 5) * 5; const x = (v: number) => L + ((v + lim) / (2 * lim)) * (W - L - R);
+  const lim = Math.ceil(Math.max(...ci.flat().map(Math.abs)) / 5) * 5; const x = (v: number) => Math.round((L + ((v + lim) / (2 * lim)) * (W - L - R)) * 100) / 100;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Estimated effect in basis points per one standard deviation of news, with 95% intervals">
       {[-lim, -lim / 2, 0, lim / 2, lim].map((t) => <g key={t}><line x1={x(t)} x2={x(t)} y1={T - 8} y2={H - 30} stroke={t === 0 ? "#3a4960" : "#1c2432"} strokeDasharray={t === 0 ? undefined : "3 5"} /><text x={x(t)} y={H - 12} textAnchor="middle" className="num" fontSize="11" fill="#6b768c">{t > 0 ? `+${t}` : t}</text></g>)}
@@ -27,7 +28,7 @@ export function ResearchView({ data }: { data: Research }) {
   const { results: R, links } = data; const P = R.primary; const [q, setQ] = useState(""); const [open, setOpen] = useState<string | null>(null);
   const rows = useMemo(() => [...R.family].sort((a, b) => (a.mode === b.mode ? 0 : a.mode === "s2c" ? -1 : 1)), [R.family]);
   const shown = links.filter((l) => !q || (l.supplierName + l.customerName + l.supplier + l.customer).toLowerCase().includes(q.toLowerCase()));
-  const cards = [{ v: `${P.slope_bp.toFixed(1)} bp`, l: "Delayed effect, days +1 to +5", s: `95% interval ${P.ci_lo_bp.toFixed(1)} to ${P.ci_hi_bp.toFixed(1)} bp, p = ${P.p.toFixed(2)}` }, { v: R.n_events_total.toLocaleString(), l: "Link-announcement observations", s: `${P.n.toLocaleString()} in the primary test` },
+  const cards = [{ v: `${P.slope_bp.toFixed(1)} bp`, l: "Delayed effect, days +1 to +5", s: `95% interval ${P.ci_lo_bp.toFixed(1)} to ${P.ci_hi_bp.toFixed(1)} bp, p = ${P.p.toFixed(2)}` }, { v: num(R.n_events_total), l: "Link-announcement observations", s: `${num(P.n)} in the primary test` },
     { v: `${links.length}`, l: "Supply links from SEC filings", s: `${links.filter((l) => l.tested).length} tested` }, { v: `${R.placebo.random_reactor.toFixed(2)} / ${R.placebo.random_day.toFixed(2)}`, l: "Placebo p-values", s: "random partner / random day" }];
   return (
     <div className="container-x">

@@ -1,3 +1,4 @@
+import { num } from "@/lib/format";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui";
@@ -19,13 +20,13 @@ export default function Page() {
     <>
       <PageHeader eyebrow="Coverage and method" title="What this covers, and what it can’t tell you.">Plain answers about where the numbers come from, how accurate they are, and what each status on a company page means.</PageHeader>
       <div className="container-x max-w-4xl">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{[[m.relationships, "verified relationships"], [m.documented, "documented links"], [m.searchable.toLocaleString(), "searchable companies"], [m.filingsSearched.toLocaleString(), "annual reports read"]].map(([v, l]) => (<div key={String(l)} className="card px-5 py-4"><div className="num text-3xl font-semibold">{v}</div><div className="mt-1 text-sm text-muted">{l}</div></div>))}</div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{[[m.relationships, "verified relationships"], [m.documented, "documented links"], [num(m.searchable), "searchable companies"], [num(m.annualReportsRead), "annual reports read"]].map(([v, l]) => (<div key={String(l)} className="card px-5 py-4"><div className="num text-3xl font-semibold">{v}</div><div className="mt-1 text-sm text-muted">{l}</div></div>))}</div>
 
         <Section title="What appears in search">
           <p>Search lists a company only if Market Domino holds <b className="text-fg">at least one verified relationship or one documented named-customer relationship</b> involving it, as supplier or as customer. Companies with no such evidence are researched internally but never shown, so every result has a filing behind it. Unverified leads never make a company searchable.</p>
-          <div className="grid grid-cols-3 gap-3"><div className="card px-5 py-4"><div className="num text-3xl font-semibold text-ok">{m.searchable.toLocaleString()}</div><div className="mt-1 text-sm text-muted">companies searchable (have evidence)</div></div>
-            <div className="card px-5 py-4"><div className="num text-3xl font-semibold">{m.screened.toLocaleString()}</div><div className="mt-1 text-sm text-muted">companies screened (own annual report read)</div></div>
-            <div className="card px-5 py-4"><div className="num text-3xl font-semibold text-muted">{m.listedUniverse.toLocaleString()}</div><div className="mt-1 text-sm text-muted">listed companies in the research universe</div></div></div>
+          <div className="grid grid-cols-3 gap-3"><div className="card px-5 py-4"><div className="num text-3xl font-semibold text-ok">{num(m.searchable)}</div><div className="mt-1 text-sm text-muted">companies searchable (have evidence)</div></div>
+            <div className="card px-5 py-4"><div className="num text-3xl font-semibold">{num(m.screened)}</div><div className="mt-1 text-sm text-muted">listed companies screened (own annual report read)</div></div>
+            <div className="card px-5 py-4"><div className="num text-3xl font-semibold text-muted">{num(m.listedUniverse)}</div><div className="mt-1 text-sm text-muted">listed companies in the research universe (unique SEC filers)</div></div></div>
           <p>A company can appear because <i>other</i> companies disclose it. Walmart, for example, is searchable because suppliers name it as a major customer in their filings, even though Walmart’s own annual report names no customers with revenue shares. “Screened” counts annual reports we read ourselves; “searchable” also includes companies found only through other companies’ filings.</p></Section>
 
         <Section title="Three kinds of evidence, kept apart">
@@ -45,7 +46,7 @@ export default function Page() {
           <ul className="list-disc space-y-2 pl-5 marker:text-dim">
             <li><b className="text-fg">Only large customers appear.</b> Disclosure starts around 10% of revenue, and many companies anonymize customers. A customer missing here is <i>not</i> zero exposure.</li>
             <li><b className="text-fg">Coverage is partial and we measure it.</b> On an independent benchmark of known supply links, about half are captured as verified relationships, and just over half including documented links. Large companies rarely name customers at all, so most of their relationships can only be found in smaller companies’ filings.</li>
-            <li><b className="text-fg">Searchable is not the same as screened.</b> {(m.listedUniverse - m.screened).toLocaleString()} listed companies have not had their own annual report read; they appear only if other companies’ filings name them.</li>
+            <li><b className="text-fg">Searchable is not the same as screened.</b> {num((m.listedUniverse - m.screened))} listed companies have not had their own annual report read; they appear only if other companies’ filings name them.</li>
             <li><b className="text-fg">Fiscal-year labels</b> use the period-end year, except 52/53-week years ending in the first days of January, which are labeled with the prior year as companies do.</li>
             <li><b className="text-fg">Gaps in a trend</b> usually mean the customer fell below the threshold that year. {m.notInNewest} relationships have no row in the supplier’s newest filing and are flagged.</li>
             <li>The shock simulator is first-order arithmetic. It is not a forecast and says nothing about stock prices.</li></ul></Section>

@@ -1,4 +1,5 @@
 "use client";
+import { dataUrl } from "@/lib/paths";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import type { Lead } from "@/lib/types";
 import { csv, download, pct as fmtPct } from "@/lib/format";
@@ -7,7 +8,7 @@ import { EvidenceQuote, SecButton } from "./ui";
 export function Leads() {
   const [all, setAll] = useState<Lead[] | null>(null); const [err, setErr] = useState(false);
   const [methods, setMethods] = useState<string[]>([]); const [min, setMin] = useState(10); const [q, setQ] = useState(""); const [open, setOpen] = useState<number | null>(null);
-  useEffect(() => { fetch("/data/candidates.json").then((r) => r.json()).then(setAll).catch(() => setErr(true)); }, []);
+  useEffect(() => { fetch(dataUrl("candidates.json")).then((r) => r.json()).then(setAll).catch(() => setErr(true)); }, []);
   const kinds = useMemo(() => [...new Set((all ?? []).map((l) => l.method))], [all]);
   const rows = useMemo(() => (all ?? []).filter((l) => (!methods.length || methods.includes(l.method)) && l.pct >= min && (!q || (l.supplierName + l.supplier + l.customer).toLowerCase().includes(q.toLowerCase()))), [all, methods, min, q]);
   return (

@@ -1,5 +1,8 @@
 # Iteration 2: closing the coverage gap (prose extractor, tighter rules, wider universe)
 
+> **Point-in-time report (iteration 2 and the first screener build).** Figures below were correct for that phase and have been superseded. Current, reconciled numbers and definitions: [docs/STATS.md](../../docs/STATS.md).
+
+
 *Follow-up to [PILOT_REPORT.md](PILOT_REPORT.md). Still no interface. The event study is untouched.*
 
 ## 1. Verdict

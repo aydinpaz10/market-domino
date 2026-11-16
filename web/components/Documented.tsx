@@ -1,4 +1,5 @@
 "use client";
+import { dataUrl } from "@/lib/paths";
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import type { Doc } from "@/lib/types";
@@ -8,7 +9,7 @@ import { EvidenceQuote, SecButton } from "./ui";
 const CUE: Record<string, string> = { customer_list: "Listed among customers", named_largest_customer: "Named as largest customer" };
 export function Documented() {
   const [all, setAll] = useState<Doc[] | null>(null); const [q, setQ] = useState(""); const [open, setOpen] = useState<number | null>(null);
-  useEffect(() => { fetch("/data/documented.json").then((r) => r.json()).then(setAll).catch(() => setAll([])); }, []);
+  useEffect(() => { fetch(dataUrl("documented.json")).then((r) => r.json()).then(setAll).catch(() => setAll([])); }, []);
   const rows = useMemo(() => (all ?? []).filter((d) => !q || (d.supplierName + d.supplier + d.customerName + d.customer).toLowerCase().includes(q.toLowerCase())), [all, q]);
   return (
     <div className="container-x">

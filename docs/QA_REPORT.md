@@ -1,5 +1,8 @@
 # Final QA report (before deployment)
 
+> **Point-in-time report (first screener QA).** Figures below were correct for that phase and have been superseded. Current, reconciled numbers and definitions: [docs/STATS.md](STATS.md).
+
+
 Date of check: the local build at the commit that includes this file.
 
 ## Data

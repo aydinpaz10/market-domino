@@ -1,5 +1,7 @@
 # Coverage expansion: diagnosis, targets, results
 
+> **Point-in-time report.** Sections 1 to 6 describe the first coverage phase and section 7 the second. Current, reconciled numbers: [STATS.md](STATS.md). **Correction:** section 7 originally counted *tickers*; counting unique SEC filers (share classes of one company counted once) gives 4,171 screened of 5,679 listed companies, and 327 companies with verified relationships (209 suppliers + 130 customers, 12 in both roles).
+
 *Phase goal: make the product useful for searches on major public companies, without padding it with unreliable or anonymous relationships.*
 
 ## 1. Why searches came back empty
@@ -77,11 +79,11 @@ A company can be searchable because *other* companies disclose it. Walmart is se
 
 | | Count |
 |---|---|
-| Listed companies in the research universe (Nasdaq and NYSE operating companies, from SEC's ticker file) | 7,290 |
-| **Screened** (the company's own latest annual report was read) | **5,280** (72%) |
-| Not screened | 2,010, of which **1,919 file no US 10-K** since June 2025 (foreign private issuers, funds, shells) and about 90 are share-class or lookup gaps |
+| Listed companies in the research universe (Nasdaq and NYSE operating companies, counted as unique SEC filers; 7,290 tickers) | 5,679 |
+| **Screened** (the company's own latest annual report was read, unique filers; 5,280 tickers) | **4,171** (73%) |
+| Not screened | 1,508 filers (the 1,919 tickers with no US 10-K since June 2025 include foreign private issuers, funds and shells) |
 | Annual reports read in total | 4,801 |
-| Screened but with no relationship evidence (internal only, not searchable) | 4,900 |
+| Screened but with no relationship evidence (internal only, not searchable) | 4,171 screened minus those with evidence (see STATS.md) |
 | **Searchable** (verified or documented relationship exists) | **429** (327 verified, 102 documented-only) |
 | Searchable only through other companies' filings (own report not read) | 49 |
 

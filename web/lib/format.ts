@@ -25,3 +25,6 @@ export function download(name: string, text: string) {
 }
 
 export const poss = (n: string) => (/s$/i.test(n) ? `${n}’` : `${n}’s`);
+
+/** Integer with thousands separators. Fixed "en-US" so the server and every browser render identical text (a locale mismatch would break hydration); undefined-safe so stale data cannot crash a page. */
+export const num = (v: number | null | undefined) => (typeof v === "number" && Number.isFinite(v) ? v.toLocaleString("en-US") : "—");

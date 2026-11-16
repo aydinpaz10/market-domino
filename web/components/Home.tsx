@@ -2,7 +2,7 @@
 import Link from "next/link";
 import type { Company, CompanyIdx, Meta } from "@/lib/types";
 import { colorFor } from "@/lib/industry";
-import { pct as fmtPct } from "@/lib/format";
+import { pct as fmtPct, num } from "@/lib/format";
 import { DependencyGraph } from "./DependencyGraph";
 import { SearchBox } from "./SearchBox";
 import { AnimatedNumber, ConfidenceChip, EvidenceQuote, SecButton } from "./ui";
@@ -21,9 +21,10 @@ const STEPS = [
 
 export function Home({ meta, companies, preview, featured, example }: { meta: Meta; companies: CompanyIdx[]; preview: Company; featured: CompanyIdx[]; example: { company: string; supplier: string; supplierName: string; fy: number; pct: number; confirmed: boolean; evidence: string; url: string } }) {
   const metrics = [
-    { v: meta.suppliers, l: "Suppliers mapped" }, { v: meta.customers, l: "Customers they depend on" },
-    { v: meta.relationships, l: "Verified relationships" }, { v: meta.filings, l: "SEC filings linked" },
+    { v: meta.relationships, l: "Verified relationships" }, { v: meta.verifiedCompanies, l: "Companies with verified relationships" },
+    { v: meta.documented, l: "Documented links (no percentage)" }, { v: meta.searchable, l: "Searchable companies" },
   ];
+
   return (
     <>
       <section className="relative z-20">
@@ -50,7 +51,7 @@ export function Home({ meta, companies, preview, featured, example }: { meta: Me
         <div className="card grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
           {metrics.map((m) => (<div key={m.l} className="px-6 py-6"><div className="text-4xl font-semibold tracking-tight"><AnimatedNumber value={m.v} /></div><div className="mt-1 text-sm text-muted">{m.l}</div></div>))}
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-dim">Verified set only: {meta.textConfirmed} of {meta.relationships} relationships are also confirmed in the filing text. Kept separately: <Link className="text-brand hover:underline" href="/documented/">{meta.documented} documented links</Link> (named customers, no percentage) and <Link className="text-brand hover:underline" href="/leads/">{meta.candidateRows} unverified leads</Link>. Search lists the {meta.searchable.toLocaleString()} companies that have at least one verified or documented relationship; {meta.screened.toLocaleString()} companies have had their own annual report screened.</p>
+        <p className="mt-3 text-xs leading-relaxed text-dim">{meta.relationships} verified supplier-to-customer relationships across {meta.verifiedCompanies} companies ({meta.textConfirmed} with the figure confirmed in the filing text), backed by {meta.filings} SEC filings. Kept separately: <Link className="text-brand hover:underline" href="/documented/">{meta.documented} documented links</Link> (named customers, no percentage) and <Link className="text-brand hover:underline" href="/leads/">{meta.leadPairs} unverified lead pairs</Link>. Search lists the {meta.searchable} companies with at least one verified or documented relationship. We have screened {num(meta.screened)} of {num(meta.listedUniverse)} listed companies by reading their own annual reports.</p>
       </section>
 
       <section className="container-x mt-24">

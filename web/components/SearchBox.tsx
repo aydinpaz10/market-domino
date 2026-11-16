@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { IndexCo } from "@/lib/types";
 import { matchedAlias, searchCompanies } from "@/lib/search";
@@ -54,7 +55,7 @@ export function SearchBox({ initial, variant = "hero", autoFocus = false, onDone
             </li>
           ))}
           {!results.length && (
-            <li className="px-4 py-5 text-sm text-muted">No company with documented relationships matches “{q}”. Market Domino lists only companies that SEC filings name in a customer relationship. <a href="/method/" className="text-brand underline">What is included</a>.</li>
+            <li className="px-4 py-5 text-sm text-muted">No company with documented relationships matches “{q}”. Market Domino lists only companies that SEC filings name in a customer relationship. <Link href="/method/" className="text-brand underline">What is included</Link>.</li>
           )}
         </ul>
       )}

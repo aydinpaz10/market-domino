@@ -4,18 +4,19 @@ import { area, curveMonotoneX, line } from "d3-shape";
 import type { Point } from "@/lib/types";
 import { highlightParts, pct as fmtPct } from "@/lib/format";
 
+/** Count-up number. The real value is always in the server HTML (crawlers, no-JS and screen readers see it); the animation only replays it visually after mount. */
 export function AnimatedNumber({ value, decimals = 0, suffix = "" }: { value: number; decimals?: number; suffix?: string }) {
-  const [v, setV] = useState(0); const ref = useRef<HTMLSpanElement>(null);
+  const [v, setV] = useState(value); const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { setV(value); return; }
-    let raf = 0; let started = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0; let started = false; setV(0);
     const run = () => { const t0 = performance.now(); const tick = (t: number) => { const k = Math.min(1, (t - t0) / 1100); setV(value * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
     const io = new IntersectionObserver((es) => { if (es[0].isIntersecting && !started) { started = true; run(); } }, { threshold: 0.4 });
     if (ref.current) io.observe(ref.current);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); cancelAnimationFrame(raf); setV(value); };
   }, [value]);
-  return <span ref={ref} className="tnum">{v.toFixed(decimals)}{suffix}</span>;
+  const text = `${v.toFixed(decimals)}${suffix}`;
+  return <span ref={ref} className="tnum"><span className="sr-only">{value.toFixed(decimals)}{suffix}</span><span aria-hidden="true">{text}</span></span>;
 }
 
 export function ConfidenceChip({ confirmed, compact = false, source }: { confirmed: boolean; compact?: boolean; source?: string }) {
@@ -28,7 +29,7 @@ export function ConfidenceChip({ confirmed, compact = false, source }: { confirm
 export function Sparkline({ values, color = "#7aa2ff", w = 64, h = 22 }: { values: number[]; color?: string; w?: number; h?: number }) {
   if (values.length < 2) return <span className="num text-xs text-dim">1 yr</span>;
   const max = Math.max(...values, 1), min = Math.min(...values, 0); const x = (i: number) => 2 + (i * (w - 4)) / (values.length - 1); const y = (v: number) => h - 3 - ((v - min) / (max - min || 1)) * (h - 6);
-  const d = line<number>().x((_, i) => x(i)).y((v) => y(v)).curve(curveMonotoneX)(values) ?? "";
+  const d = line<number>().x((_, i) => x(i)).y((v) => y(v)).curve(curveMonotoneX).digits(2)(values) ?? "";
   return <svg width={w} height={h} aria-hidden="true"><path d={d} fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" /><circle cx={x(values.length - 1)} cy={y(values[values.length - 1])} r="2.4" fill={color} /></svg>;
 }
 
@@ -36,8 +37,9 @@ export function TrendChart({ series, selectedFy, onSelect, color = "#7aa2ff" }: 
   const W = 320, H = 150, L = 34, R = 28, T = 16, B = 28, IN = 18;
   const max = Math.max(10, Math.ceil(Math.max(...series.map((s) => s.pct)) / 10) * 10);
   const xs = (i: number) => (series.length === 1 ? (L + W - R) / 2 : L + IN + (i * (W - L - R - IN)) / (series.length - 1)); const ys = (v: number) => H - B - (v / max) * (H - B - T);
-  const pts = series.map((s, i) => [xs(i), ys(s.pct)] as [number, number]);
-  const ln = line().curve(curveMonotoneX)(pts) ?? ""; const ar = area<[number, number]>().x((p) => p[0]).y0(H - B).y1((p) => p[1]).curve(curveMonotoneX)(pts) ?? "";
+  const r2 = (v: number) => Math.round(v * 100) / 100;   // fixed precision: identical SVG attributes on server and client
+  const pts = series.map((s, i) => [r2(xs(i)), r2(ys(s.pct))] as [number, number]);
+  const ln = line().curve(curveMonotoneX).digits(2)(pts) ?? ""; const ar = area<[number, number]>().x((p) => p[0]).y0(H - B).y1((p) => p[1]).curve(curveMonotoneX).digits(2)(pts) ?? "";
   const ticks = [0, max / 2, max];
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Share of revenue by fiscal year: ${series.map((s) => `FY${s.fy} ${s.pct}%`).join(", ")}`}>

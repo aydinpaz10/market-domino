@@ -14,6 +14,7 @@ def load():
 
 d = load()
 st.title("Lower-confidence candidates")
+st.caption("Research lab snapshot: the frozen first-release leads. The product site has the current leads page; see docs/STATS.md.")
 st.warning("**These relationships are not verified.** In our review samples, about **70–80%** of items in these two groups were correct, versus 100% on the verified set "
            "(small sample). Expect roughly one in four to be wrong, for example the wrong year, an aggregate, or a company's own joint venture. "
            "They are shown so you can follow leads to the filing, **not** as data to rely on. Nothing on this page feeds the calculators or statistics elsewhere in the app.")

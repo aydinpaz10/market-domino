@@ -31,7 +31,7 @@ sup_label = {s: f"{s} · {n}" for s, n in pair.drop_duplicates("supplier").set_i
 st.title("Customer exposure: who depends on this company?")
 st.caption("Customers that suppliers disclosed in their SEC 10-Ks as a large share of revenue (the 10% disclosure rule), with the filing behind every number. "
            "Research project, not investment advice.")
-st.info(f"**Scope.** This screener covers **{pair.supplier.nunique()} suppliers, {pair.customer_ticker.nunique()} customers and {len(pair)} relationships** "
+st.info(f"**Research lab snapshot.** This page shows the frozen first-release dataset. The product site (`web/`) carries the current, larger dataset; see `docs/STATS.md`.\n\n**Scope.** This screener covers **{pair.supplier.nunique()} suppliers, {pair.customer_ticker.nunique()} customers and {len(pair)} relationships** "
         "from the verified core set. It is **not** a complete map. A company missing here either was not covered or did not disclose the customer, "
         "and disclosure only starts around 10% of revenue, so a missing customer is **not** zero exposure. See the *Coverage & limits* tab.")
 

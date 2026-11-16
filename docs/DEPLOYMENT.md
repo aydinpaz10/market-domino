@@ -1,5 +1,8 @@
 # Deployment plan and launch checklist
 
+> **Point-in-time report (written for the first deployment-prep pass).** Figures below were correct for that phase and have been superseded. Current, reconciled numbers and definitions: [docs/STATS.md](STATS.md).
+
+
 > **Update:** the product site is now the Next.js app in `web/` (a static export). The Streamlit-specific sections below describe the research lab. For the product site, any static host works: **Vercel (Hobby)**, **Cloudflare Pages**, or **Netlify** all deploy it from the private GitHub repo with root directory `web`, build command `npm run build`, output directory `out`. Recommended: **Cloudflare Pages or Vercel**, because both connect to private repos on their free plans, serve from a CDN, and never sleep. GitHub Pages is free only for public repositories on a free account. Verify current free-plan limits at launch. Because the site is static, there is no server, database or secret to protect.
 
 *Status: app is ready to deploy but **not deployed**. The GitHub repository is private.*
@@ -27,7 +30,7 @@ Sources for the hosting comparison are third-party summaries and forum posts, so
 ## Deploy steps (when you decide to launch)
 
 1. Push `main` (already done through the last commit; push the newest one).
-2. On share.streamlit.io, sign in with GitHub, authorize access to the private repo, choose `aydinpaz10/market-domino`, branch `main`, main file `app.py`.
+2. On share.streamlit.io, sign in with GitHub, authorize access to the private repo, choose `<your-github-user>/market-domino`, branch `main`, main file `app.py`.
 3. In Advanced settings choose Python 3.12 or 3.13 (the app was tested on 3.14 locally; the dependency ranges allow earlier versions but only 3.14 was tested).
 4. Set sharing. Public means anyone with the link can view it, so decide this deliberately.
 5. Open the live URL and repeat the checks in `docs/QA_REPORT.md`.
