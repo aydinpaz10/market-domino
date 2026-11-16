@@ -4,10 +4,10 @@
 
 ## Abstract
 Prior work finds that economic links between firms can predict returns when information diffuses slowly (Cohen and Frazzini, 2008).
-We build a dataset of 102 named supplier-customer relationships among 100 listed firms from SEC 10-K filings and test whether a firm's earnings
-announcement shock predicts abnormal returns of its linked firm over the following five trading days. Using 1,746 announcements (2019-2026),
+We build a dataset of 101 named supplier-customer relationships among 100 listed firms from SEC 10-K filings and test whether a firm's earnings
+announcement shock predicts abnormal returns of its linked firm over the following five trading days. Using 1,722 supplier-announcement/link observations (1,427 unique announcements, 2019-2026),
 Fama-French three-factor abnormal returns, date-clustered inference and a pre-registered primary test, we find **no delayed spillover**:
-a one-standard-deviation supplier surprise is associated with a −1.2 basis-point customer return (95% bootstrap CI −5.2 to +3.0 bp, p = 0.56).
+a one-standard-deviation supplier surprise is associated with a −1.1 basis-point customer return (95% bootstrap CI −5.3 to +3.1 bp, p = 0.59).
 Same-day co-movement is statistically detectable but small. Placebo tests cannot distinguish the estimate from noise.
 
 ## 1. Question
@@ -29,20 +29,20 @@ The test, window and exclusion were fixed in advance (`docs/PREREGISTRATION.md`)
 Placebos replace the customer with a random unlinked firm, or move events to random non-announcement days.
 
 ## 4. Results
-| Direction | Window | Events | Slope (bp / sd) | Holm p |
+| Direction | Window | Observations | Slope (bp / sd) | Holm p |
 |---|---|---|---|---|
-| Supplier → customer | day 0 | 1,991 | +3.6 | 0.005 |
-| Supplier → customer | day +1 | 1,940 | +1.4 | 0.67 |
-| Supplier → customer | days 1–5 (primary) | 1,746 | −1.2 | 1.00 |
-| Supplier → customer | days 1–10 | 1,488 | −2.8 | 1.00 |
-| Customer → supplier | day 0 | 1,777 | +8.6 | 0.001 |
-| Customer → supplier | day +1 | 1,730 | −3.7 | 0.24 |
-| Customer → supplier | days 1–5 | 1,475 | −4.1 | 1.00 |
-| Customer → supplier | days 1–10 | 1,296 | −4.0 | 1.00 |
+| Supplier → customer | day 0 | 1,959 | +3.8 | 0.004 |
+| Supplier → customer | day +1 | 1,908 | +1.4 | 0.84 |
+| Supplier → customer | days 1–5 (primary) | 1,722 | -1.1 | 1.00 |
+| Supplier → customer | days 1–10 | 1,475 | -2.7 | 1.00 |
+| Customer → supplier | day 0 | 1,750 | +8.6 | 0.001 |
+| Customer → supplier | day +1 | 1,703 | -3.9 | 0.22 |
+| Customer → supplier | days 1–5 | 1,453 | -4.1 | 1.00 |
+| Customer → supplier | days 1–10 | 1,275 | -4.7 | 1.00 |
 
-The primary estimate is −1.2 bp per standard deviation (t = −0.59; bootstrap CI −5.2 to +3.0 bp). Only same-day effects survive correction, and they say
+The primary estimate is −1.1 bp per standard deviation (t = −0.54; bootstrap CI −5.3 to +3.1 bp). Only same-day effects survive correction, and they say
 nothing about delayed predictability. Customer news moves suppliers more than the reverse. Replacing the customer with a random unlinked firm
-gives an empirical p of 0.72 and using random days gives 0.92; the real slope is indistinguishable from both. Exploratory variants (adding a semiconductor factor,
+gives an empirical p of 0.85 and using random days gives 0.86; the real slope is indistinguishable from both. Exploratory variants (adding a semiconductor factor,
 winsorizing, subsamples by industry, shock sign and size) are all insignificant and uncorrected.
 
 ## 5. Discussion

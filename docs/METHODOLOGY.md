@@ -13,13 +13,16 @@ named customers (Walmart, Apple, Home Depot, GM, Lockheed, McKesson and others),
 **Evidence.** Each pair stores the filing's accession number, URL and a verbatim text window. For the first 10 hand-verified pairs the code asserts
 that the quote appears exactly in the downloaded filing.
 
-**Funnel.** 102 curated pairs (100 firms) → 98 with retrievable filing history (4 lacked an SEC ticker mapping) → 92 with a continuous
-disclosure record → 91 with price and event data → 89 in the primary test after exclusions.
+**Funnel.** 101 curated pairs (100 firms) → 96 history-checked (4 lacked an SEC ticker mapping) → 90 with a continuous
+disclosure record → 89 with price and event data → 87 in the primary test after exclusions.
 
 ## 2. Look-ahead control
 Every 10-K since 2017 for each supplier was downloaded and tested for the named-customer pattern. A pair's *first public disclosure* is the filing
 date of the earliest 10-K in the unbroken run of disclosing filings up to today. Only announcements whose reaction day falls **after** that
-date are used. 40 pairs are left-censored at 2017 (disclosed in every filing we checked).
+date are used. 39 pairs are left-censored at 2017 (disclosed in every filing we checked).
+
+## 2b. What an "event" is
+An *observation* is one earnings announcement along one link in one direction. A single announcement can appear in several observations (one per linked firm, and in both directions). Totals: 3,793 observations from 2,313 unique announcements. Primary test: 2,001 supplier→customer observations (1,614 unique announcements) minus 279 with customer earnings inside [0,+5] = 1,722 observations (1,427 unique announcements). Standard errors are clustered by calendar date to account for the overlap.
 
 ## 3. Event timing
 Earnings events are 8-K Item 2.02 filings. The SEC acceptance timestamp (converted to New York time) decides the reaction day: accepted
@@ -47,3 +50,10 @@ residual standard deviation. A robustness variant adds the SMH semiconductor ETF
 Survivorship (universe from currently listed firms) · text-pattern disclosure detection (not a human read of each year) · small-cap suppliers whose news
 cannot move a mega-cap customer · annual disclosure granularity (relationship strength changes) · Yahoo Finance prices are unaudited ·
 shared industry news on announcement days (same-day effects are co-movement, not causal spillover) · power: the data can rule out large effects, not small ones.
+
+## 8. Data correction (post-hoc audit)
+An audit of the app before publication found two pairs coded in the wrong direction: `CRWV>NVDA` duplicated the correct `NVDA>CRWV` backwards, and
+`SCSC>CSCO` treated Cisco as a customer although ScanSource lists Cisco as its supplier. Both were corrected (the Cisco pair is now `CSCO>SCSC`) and the full
+pipeline from event construction onward was rerun. Buyer-disclosed pairs (`NVDA>CRWV`, `TSM>NVDA`, `MU>NVDA`, `CSCO>SCSC`) have no supplier-side disclosure history,
+so they are shown in the app but not tested. The fix is a data correction, not a change to the pre-registered specification. Headline numbers moved by about 0.1 to 0.2 bp
+(primary slope −1.2 → −1.1 bp, p 0.56 → 0.59, n 1,746 → 1,722); the conclusion is unchanged. The first push to the private repository contained the earlier numbers.

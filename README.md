@@ -8,11 +8,13 @@ An interactive supply-chain intelligence project. It maps **named supplier→cus
 ## Headline result
 | | |
 |---|---|
-| Relationships | 102 named pairs, 100 listed firms, each with a verbatim filing quote |
-| Events | 3,852 earnings announcements (2019-06 to 2026-09), Fama-French 3-factor abnormal returns |
-| Primary pre-registered test | supplier shock → customer return, days +1 to +5: **−1.2 bp per 1-sd shock, 95% bootstrap CI [−5.2, +3.0] bp, p = 0.56** (n = 1,746) |
-| Same-day co-movement | present and small (+3.6 bp, +8.6 bp per sd), survives Holm correction |
-| Placebos | random unlinked customer p = 0.72; random non-event days p = 0.92 |
+| Relationships | 101 named pairs, 100 listed firms, each with a verbatim filing quote |
+| Observations | 3,793 announcement–link observations from 2,313 unique earnings announcements (2019-06 to 2026-09), Fama-French 3-factor abnormal returns |
+| Primary pre-registered test | supplier shock → customer return, days +1 to +5: **−1.1 bp per 1-sd shock, 95% bootstrap CI [−5.3, +3.1] bp, p = 0.59** (n = 1,722 observations from 1,427 unique supplier announcements) |
+| Same-day co-movement | present and small (+3.8 bp, +8.6 bp per sd), survives Holm correction |
+| Placebos | random unlinked customer p = 0.85; random non-event days p = 0.86 |
+
+**How the counts relate.** One earnings announcement can touch several links (a supplier with many named customers), and each link is tested in two directions. That gives 3,793 announcement–link observations (2,001 supplier→customer + 1,792 customer→supplier) from 2,313 unique announcements. The primary test uses only supplier→customer observations (2,001 from 1,614 unique announcements) and drops the 279 where the customer's own earnings fall inside the +1 to +5 window, leaving 1,722.
 
 A phase 1 hint of a delayed *reversal* disappeared after controlling look-ahead bias, enlarging the sample and clustering errors.
 Details: [docs/PHASE2_RESULTS.md](docs/PHASE2_RESULTS.md) · paper: [docs/PAPER.md](docs/PAPER.md) · method: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
@@ -49,4 +51,4 @@ See the methodology document for the full list.
 
 ## Data and attribution
 SEC EDGAR (filings, full-text search, 8-K timestamps) · Yahoo Finance via `yfinance` (unaudited prices) · Fama-French factors from Kenneth French's Data Library.
-Add a license of your choice before publishing.
+Released under the MIT License (see [LICENSE](LICENSE)).

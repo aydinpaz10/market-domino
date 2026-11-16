@@ -1,11 +1,16 @@
 """Build compact data files for the Streamlit app."""
 import os, json, time, requests, numpy as np, pandas as pd
-src = open("scripts/build_events2.py").read().split("rows = []")[0].replace('px = yf.download(tk, start="2018-01-01", progress=False, auto_adjust=True)["Close"]; px = px.dropna(axis=1, how="all"); px.to_csv("data/prices2.csv")', 'px = pd.read_csv("data/prices2.csv", index_col=0, parse_dates=True)')
+src = open("scripts/build_events2.py").read().split("rows = []")[0]  # reuse model + data loading (prices are cached)
 exec(src)
 UA = {"User-Agent": "MarketDominoResearch " + os.environ["SEC_CONTACT_EMAIL"]}
 names = {v["ticker"]: v["title"].title() for v in requests.get("https://www.sec.gov/files/company_tickers.json", headers=UA, timeout=60).json().values()}
 names.update({"TSM": "Taiwan Semiconductor (TSMC)", "BA": "Boeing", "RTX": "RTX Corp", "GM": "General Motors", "F": "Ford Motor", "AAPL": "Apple", "MSFT": "Microsoft", "GOOGL": "Alphabet (Google)", "AMZN": "Amazon", "TGT": "Target", "WMT": "Walmart", "HD": "Home Depot", "LOW": "Lowe's", "COST": "Costco", "CVS": "CVS Health", "MCK": "McKesson", "CAH": "Cardinal Health", "KR": "Kroger", "BBY": "Best Buy", "DG": "Dollar General", "VZ": "Verizon", "DE": "Deere", "NVDA": "NVIDIA", "CSCO": "Cisco", "ORCL": "Oracle", "TSLA": "Tesla", "MU": "Micron", "INTC": "Intel", "QCOM": "Qualcomm", "CRWV": "CoreWeave"})
-json.dump(names, open("app_data/names.json", "w"))
+import re
+names.update({"PEP": "PepsiCo", "CVU": "CPI Aerostructures", "UFPI": "UFP Industries", "FORM": "FormFactor", "TTWO": "Take-Two Interactive", "JBSS": "John B. Sanfilippo & Son", "TWI": "Titan International"})
+names.update({"AVNS": "Avanos Medical", "ISSC": "Innovative Solutions & Support", "QRVO": "Qorvo"})
+def clean(n): return re.sub(r"\s*[/\\][A-Za-z\\/ ]{0,6}[/\\]?\s*$", "", n).strip()
+_pp = pd.read_csv("data/pairs_phase2.csv"); _used = set(_pp.supplier) | set(_pp.customer)
+json.dump({k: clean(v) for k, v in names.items() if k in _used}, open("app_data/names.json", "w"), indent=0)
 pr = pd.read_csv("data/pairs_phase2.csv"); fdis = pd.read_csv("data/first_disclosure.csv"); pr = pr.merge(fdis[["supplier","customer","first_public_disclosure"]], on=["supplier","customer"], how="left")
 ev = pd.read_csv("data/events2.csv"); e = ev[ev.spec == "ff3"]; cnt = e[e["mode"]=="s2c"].groupby("pair").size()
 pr["pair"] = pr.supplier + ">" + pr.customer; pr["n_events"] = pr.pair.map(cnt).fillna(0).astype(int); pr["evidence_quote"] = pr.evidence_quote.str.replace(r"\s+", " ", regex=True)

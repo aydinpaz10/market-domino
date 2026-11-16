@@ -6,7 +6,9 @@ pairs = pd.read_csv("data/pairs_phase2.csv"); fd = pd.read_csv("data/first_discl
 fd = fd.dropna(subset=["first_public_disclosure"]); P = pairs.merge(fd, on=["supplier","customer"])
 fac = pd.read_csv("data/factors_daily.csv", index_col=0, parse_dates=True)
 tk = sorted((set(P.supplier) | set(P.customer)) - {"AVNS","ISSC","QRVO"})
-px = yf.download(tk, start="2018-01-01", progress=False, auto_adjust=True)["Close"]; px = px.dropna(axis=1, how="all"); px.to_csv("data/prices2.csv")
+import os
+if os.path.exists("data/prices2.csv"): px = pd.read_csv("data/prices2.csv", index_col=0, parse_dates=True)  # cached for exact reproducibility; delete to refresh
+else: px = yf.download(tk, start="2018-01-01", progress=False, auto_adjust=True)["Close"].dropna(axis=1, how="all"); px.to_csv("data/prices2.csv")
 ret = px.pct_change(); idx = fac.index.intersection(ret.index); ret = ret.loc[idx]; fac = fac.loc[idx]
 FF = ["Mkt-RF","SMB","HML"]; XA = fac[FF].values; XB = fac[FF+["SMH"]].fillna(0).values; RF = fac["RF"].values; dates = idx
 def react_day(acc):

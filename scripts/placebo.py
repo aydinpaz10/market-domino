@@ -1,5 +1,5 @@
 import numpy as np, pandas as pd
-src = open("scripts/build_events2.py").read().split("rows = []")[0].replace('px = yf.download(tk, start="2018-01-01", progress=False, auto_adjust=True)["Close"]; px = px.dropna(axis=1, how="all"); px.to_csv("data/prices2.csv")', 'px = pd.read_csv("data/prices2.csv", index_col=0, parse_dates=True)')
+src = open("scripts/build_events2.py").read().split("rows = []")[0]  # reuse model + data loading (prices are cached)
 exec(src)
 rng = np.random.default_rng(42); firms = list(ret.columns); linked = set(zip(P.supplier, P.customer)) | set(zip(P.customer, P.supplier)); out = []
 alle = {t: np.array(v) for t, v in own.items()}

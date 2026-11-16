@@ -26,6 +26,11 @@ pairs, names, ev, paths = load()
 R = json.load(open(D / "results.json")); PR = R["primary"]
 nm = lambda t: names.get(t, t)
 label = lambda t: f"{t} · {nm(t)}"
+TESTED = set(ev.pair)
+SRC = {"NVDA>CRWV": "CRWV", "TSM>NVDA": "NVDA", "MU>NVDA": "NVDA"}  # disclosed by the buyer, not the supplier
+pairs["source_filer"] = [SRC.get(p, s) for p, s in zip(pairs.pair, pairs.supplier)]
+pairs["status"] = np.where(pairs.pair.isin(TESTED), "In event study",
+                           np.where(pairs.first_public_disclosure.isna(), "Not tested: no continuous disclosure history found", "Not tested: no usable event data"))
 G = nx.DiGraph()
 for r in pairs.itertuples():
     G.add_edge(r.supplier, r.customer, pair=r.pair)
@@ -40,8 +45,10 @@ with tab_over:
     c = st.columns(4)
     c[0].metric("Verified relationships", len(pairs))
     c[1].metric("Listed firms", G.number_of_nodes())
-    c[2].metric("Earnings events (FF3)", f"{len(ev):,}")
+    c[2].metric("Observations", f"{len(ev):,}", help=f"{len(ev):,} observations from {ev.drop_duplicates(['announcer', 'date']).shape[0]:,} unique earnings announcements. One announcement can touch several links and both directions.")
     c[3].metric("Event dates", f"{ev.date.min()[:4]}–{ev.date.max()[:4]}")
+    st.caption(f"{len(TESTED)} of {len(pairs)} relationships are in the event study. The other {len(pairs) - len(TESTED)} are shown on the network tab but not tested "
+               "(their disclosure history could not be confirmed by the text check, or no usable earnings data exist).")
     st.subheader("What we found")
     st.markdown(
         "**No detectable delayed spillover.** After a supplier's earnings reaction, its customer's abnormal return over days +1 to +5 "
@@ -86,21 +93,23 @@ with tab_net:
     if rel.empty:
         st.write("No relationships recorded.")
     rel["Direction"] = np.where(rel.supplier == sel, "supplies → " + rel.customer.map(nm), "customer of ← " + rel.supplier.map(nm))
-    st.dataframe(rel[["Direction", "filing_date", "first_public_disclosure", "n_events", "url"]].rename(columns={
-        "filing_date": "Cited 10-K filed", "first_public_disclosure": "First public disclosure", "n_events": "Events", "url": "Source"}),
+    rel["Disclosed in 10-K of"] = rel.source_filer.map(nm)
+    st.dataframe(rel[["Direction", "Disclosed in 10-K of", "filing_date", "first_public_disclosure", "status", "url"]].rename(columns={
+        "filing_date": "Cited 10-K filed", "first_public_disclosure": "First public disclosure", "status": "Status", "url": "Source"}),
         hide_index=True, width='stretch', column_config={"Source": st.column_config.LinkColumn("Source", display_text="SEC filing")})
     st.markdown("**Source evidence (verbatim from the filing)**")
     for r in rel.itertuples():
-        with st.expander(f"{nm(r.supplier)} → {nm(r.customer)}   ·   10-K accession {r.accession}"):
+        with st.expander(f"{nm(r.supplier)} → {nm(r.customer)}   ·   {nm(r.source_filer)} 10-K, accession {r.accession}" + ("" if r.pair in TESTED else "   ·   (not in event study)")):
             st.write(f"“…{r.evidence_quote.strip()}…”")
-            st.markdown(f"[Open the filing on SEC.gov]({r.url}) · filed {r.filing_date} · first publicly disclosed {r.first_public_disclosure}")
+            first = r.first_public_disclosure if isinstance(r.first_public_disclosure, str) else "not confirmed"
+            st.markdown(f"[Open the filing on SEC.gov]({r.url}) · filed {r.filing_date} · first publicly disclosed: {first} · {r.status}")
 
 # ---------------------------------------------------------------- Events
 with tab_ev:
     st.markdown("Pick a link and a direction. Each row is one earnings announcement; the chart shows daily abnormal returns "
                 "(Fama-French 3-factor) for both firms around that event. Day 0 is the first trading day that reflects the news.")
     c1, c2 = st.columns(2)
-    p_opts = sorted(pairs.pair[pairs.n_events > 0], key=lambda p: nm(p.split(">")[0]).lower())
+    p_opts = sorted(TESTED, key=lambda p: nm(p.split(">")[0]).lower())
     pick = c1.selectbox("Relationship", p_opts, format_func=lambda p: f"{nm(p.split('>')[0])} → {nm(p.split('>')[1])}")
     mode = c2.radio("Whose earnings?", ["Supplier announces", "Customer announces"], horizontal=True)
     m = "s2c" if mode.startswith("Supplier") else "c2s"
@@ -134,7 +143,7 @@ with tab_res:
     a.metric("Slope per +1 sd supplier shock", f"{PR['slope_bp']:+.1f} bp")
     b.metric("95% bootstrap CI", f"{PR['ci_lo_bp']:+.1f} to {PR['ci_hi_bp']:+.1f} bp")
     c3.metric("p-value (date-clustered)", f"{PR['p']:.2f}")
-    st.caption(f"{PR['n']:,} events · {PR['pairs']} pairs · {PR['firms']} firms · {PR['dates']} dates · customer CAR days +1 to +5 · FF3 abnormal returns.")
+    st.caption(f"{PR['n']:,} observations · {PR['pairs']} pairs · {PR['firms']} firms · {PR['dates']} dates · customer CAR days +1 to +5 · FF3 abnormal returns.")
 
     st.subheader("Average customer / supplier reaction after strong vs mild news")
     direction = st.radio("Who announces?", ["Supplier announces → customer reacts", "Customer announces → supplier reacts"], horizontal=True)
@@ -161,7 +170,8 @@ with tab_res:
     WN = {"d0": "day 0", "d1": "day +1", "d1_5": "days 1–5", "d1_10": "days 1–10"}
     fam = pd.DataFrame([dict(Direction="Supplier → customer" if r["mode"] == "s2c" else "Customer → supplier", Window=WN[r["window"]], Events=r["n"],
                              **{"Slope (bp per sd)": round(r["slope_bp"], 1), "Holm-adj. p": round(r["p_holm"], 3)}) for r in R["family"]])
-    st.dataframe(fam, hide_index=True, width='stretch')
+    st.dataframe(fam, hide_index=True, width='stretch', column_config={"Events": st.column_config.NumberColumn(format="localized"),
+                 "Slope (bp per sd)": st.column_config.NumberColumn(format="%.1f"), "Holm-adj. p": st.column_config.NumberColumn(format="%.3f")})
     st.markdown(f"**Placebos:** replacing the customer with a random unlinked firm gives empirical p = {R['placebo']['random_reactor']:.2f}; using random non-event days gives p = {R['placebo']['random_day']:.2f}. "
                 "The real slope is indistinguishable from both.")
 

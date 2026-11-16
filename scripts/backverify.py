@@ -4,7 +4,7 @@ UA = {"User-Agent": "MarketDominoResearch " + os.environ["SEC_CONTACT_EMAIL"]}
 H = pathlib.Path("data/hist"); H.mkdir(exist_ok=True)
 def get(u, js=False):
     time.sleep(0.25); r = requests.get(u, headers=UA, timeout=90); r.raise_for_status(); return r.json() if js else r.text
-pairs = pd.read_csv("data/pairs_phase2.csv")
+pairs = pd.read_csv("data/pairs_phase2.csv"); pairs = pairs[pairs.source_filer == pairs.supplier]  # buyer-disclosed pairs are not history-checked (left untested)
 tick = get("https://www.sec.gov/files/company_tickers.json", True); cik = {v["ticker"]: str(v["cik_str"]).zfill(10) for v in tick.values()}
 CUSTRE = {"WMT":r"Walmart|Wal-Mart","TGT":r"Target Corporation|Target Corp|\bTarget\b","COST":r"Costco","HD":r"Home Depot","LOW":r"Lowe.?s","AMZN":r"Amazon","AAPL":r"\bApple\b","MSFT":r"Microsoft",
  "GOOGL":r"Alphabet|Google","TSLA":r"Tesla","GM":r"General Motors","F":r"Ford Motor|\bFord\b","BA":r"Boeing","LMT":r"Lockheed|Sikorsky","RTX":r"Raytheon|RTX","NOC":r"Northrop","CSCO":r"Cisco",
