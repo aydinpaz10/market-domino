@@ -1,0 +1,81 @@
+id,verdict,issue,ticker_ok,note
+201,incorrect,geography,no,"Asia-Pacific region, not a company"
+202,incorrect,wrong_year,yes,Walmart 13% in FY2026; 17% was FY2024
+203,incorrect,category_not_customer,na,Schuh Group is company segment/banner
+204,correct,,yes,Cardinal 5% in 2023 per table
+205,correct,,yes,Aptiv 6% of 2025 revenue
+206,correct,,yes,Amazon 42% FY2026 net revenues
+207,unverified,,yes,Empty evidence
+208,incorrect,wrong_year,na,100% was FY2025; FY2026 shows 41%/59% customers
+209,correct,,yes,Verizon Wireless 15.1% of total revenues
+210,correct,,yes,PACCAR 13.6% of net sales
+211,correct,,na,Florida Blue 14.2% of revenue
+212,correct,,na,Shell Trading 13% of revenue 2025
+213,unverified,,yes,Empty evidence
+214,incorrect,aggregate,no,"Two China distributors combined, Hong Kong geography"
+215,incorrect,wrong_entity,yes,Macy's is supplier itself (banner share of own sales)
+216,correct,,yes,Stellantis 16% of annual sales
+217,unverified,,yes,Table truncated; no PACCAR percent shown
+218,correct,,na,BMS 80.6% of 2023 gross revenues
+219,incorrect,wrong_year,yes,18% is 2024; 2025 not shown for McKesson
+220,incorrect,geography,no,"North America region, not a company"
+221,correct,,yes,Lam 37.0% of total revenues 2025
+222,unverified,,yes,"38% of lease revenues, not clearly total revenue"
+223,incorrect,geography,no,"Outside-North-America share, geography"
+224,incorrect,geography,no,"Outside-North-America share, geography"
+225,correct,,na,Walmart and affiliates 16% of total sales
+226,correct,,na,European Commission 13% of 2024 revenue
+227,correct,,na,7-Eleven 13% of total revenues 2025
+228,unverified,,yes,No Orchid percentage shown in evidence
+229,correct,,yes,Moderna 22% of 2025 revenue
+230,correct,,na,TTI 10% of 2025 revenues
+231,correct,,na,Samsung 11% of 2025 net sales
+232,unverified,,yes,No percentage in evidence
+233,correct,,na,7-Eleven 13% of total revenues 2025
+234,correct,,yes,Verizon 24% of net sales FY2026
+235,incorrect,geography,no,"Asia Pacific region, not a company"
+236,correct,,yes,EOG 10.9% of total revenue
+237,correct,,na,Gunvor 14% of 2023 product sales
+238,incorrect,wrong_entity,na,"Strata is acquired subsidiary, not customer"
+239,incorrect,garbage_label,na,"Patent, not a company; one unnamed party"
+240,correct,,na,Enterprise Crude 34% of net revenues 2025
+241,incorrect,wrong_percent,yes,27% is US government; United Therapeutics 16%
+242,incorrect,category_not_customer,na,"Segment of Leidos, not customer"
+243,unverified,,yes,Empty evidence
+244,incorrect,wrong_year,na,10.8% was FY2025; FY2026 not shown
+245,correct,,yes,McKesson 24% of net revenues 2025
+246,correct,,na,Priority Management 12% of 2024 revenue
+247,correct,,yes,Walmart 13% fiscal 2026
+248,correct,,yes,Walmart 24.2% of total revenues
+249,correct,,yes,Chevron 19% 2025 purchaser share
+250,incorrect,wrong_entity,na,"Verdant is acquired subsidiary, not customer"
+251,incorrect,wrong_percent,yes,"McKesson affiliates 19% in 2025, not 25%"
+252,correct,,na,Barrick 12.9% of total revenue 2025
+253,unverified,,yes,Empty evidence
+254,incorrect,aggregate,yes,"43% is Spotify, Google, Apple combined"
+255,correct,,yes,Natera 8% of 2025 revenue
+256,correct,,yes,Walmart 11% of 2025 net sales
+257,incorrect,wrong_percent,yes,36% is Lockheed Martin; Boeing 5%
+258,incorrect,geography,no,"Asia Pacific region, not a company"
+259,correct,,yes,LianBio 14.5% of 2023 revenues
+260,incorrect,wrong_year,yes,10% was 2024; none in 2025
+261,correct,,yes,Expand Energy 45% of operating revenues
+262,incorrect,category_not_customer,na,"Facility type, not a customer"
+263,unverified,,yes,2025 customers not named; no percent shown
+264,correct,,na,SAFRAN 15% of 2025 net revenues
+265,correct,,na,Aetna 10.7% in 2024 per table
+266,correct,,na,Shell Trading 10% of 2025 revenue
+267,unverified,,yes,Northrop >10% in FY2025; no exact percent
+268,correct,,yes,Cardinal 26% of 2025 revenues
+269,correct,,na,Walmart 40% of gross sales FY2026
+270,incorrect,garbage_label,yes,Supplier itself; 50% is payment obligation
+271,incorrect,wrong_entity,na,"Own joint-venture hospital system, not customer"
+272,correct,,yes,Kroger 12% of total net sales
+273,correct,,yes,Walmart 30% of consolidated sales
+274,incorrect,other,na,"Stripe payment processor, not customer"
+275,incorrect,wrong_basis,na,"15% of product shipment revenue, not total"
+276,correct,,yes,Cummins 8.4% of 2025 net sales
+277,incorrect,geography,na,"US share of revenue, geography"
+278,incorrect,aggregate,yes,"42% is Walmart, Target, Amazon combined"
+279,correct,,yes,Cardinal 13% in 2024
+280,unverified,,na,No percentage in evidence

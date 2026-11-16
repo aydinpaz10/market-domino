@@ -1,0 +1,41 @@
+id,verdict,issue,ticker_ok,note
+401,correct,,yes,Tier 1 customer 15% of revenue
+402,correct,,yes,11.2% of revenue
+403,correct,,na,19.4% of revenues
+404,correct,,yes,18% net sales FYE Mar 2026
+405,incorrect,wrong_entity,na,Ranor is own subsidiary/segment
+406,incorrect,category_not_customer,no,"End market, not customer"
+407,incorrect,category_not_customer,no,Product category share
+408,correct,,yes,Distributor 28% of revenues fiscal 2025
+409,correct,,yes,100% of revenue
+410,incorrect,wrong_year,yes,12.4% was 2024 not 2025
+411,incorrect,wrong_entity,no,"Joint venture, not customer"
+412,correct,,yes,22% net sales
+413,incorrect,other,yes,"Nike is supplier; share of sales, not customer"
+414,correct,,yes,10% of net sales
+415,correct,,yes,27.7% of total revenue
+416,correct,,yes,85% of total revenue
+417,correct,,yes,13.1% of net sales
+418,correct,,yes,29.8% of net sales
+419,correct,,na,36% of revenues from Chase Bank
+420,correct,,na,Purchaser 12% of revenue
+421,correct,,yes,11% of total revenues
+422,correct,,na,23% of revenue
+423,correct,,yes,39% of total revenue
+424,correct,,yes,11.1% of net sales
+425,correct,,yes,16% of net product sales (100% of revenue)
+426,correct,,na,5% of revenue in 2025 per table
+427,incorrect,aggregate,yes,"74% is Walmart, Costco, Amazon combined"
+428,correct,,yes,24% of consolidated revenues
+429,correct,,yes,12% of consolidated sales
+430,correct,,na,14% of revenues in 2025
+431,correct,,yes,21% of total revenue
+432,correct,,yes,17.4% consolidated net sales
+433,correct,,yes,36% of net sales
+434,incorrect,wrong_year,yes,31% Walmart was fiscal 2025; 2026 not Walmart
+435,correct,,yes,12% of sales 2025
+436,correct,,yes,33% of net sales
+437,correct,,na,18% of net revenues FY2026
+438,unverified,,na,Evidence truncated; basis revenue vs receivables unclear
+439,correct,,na,10% of revenue in 2024
+440,incorrect,other,yes,Crocs is supplier brand; 9% share of sales

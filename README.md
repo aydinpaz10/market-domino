@@ -8,7 +8,7 @@ An interactive supply-chain intelligence project. It maps **named supplier→cus
 
 ## Two research parts
 1. **Event study (complete, unchanged):** do earnings announcements along SEC-disclosed supply links predict stock returns? Result: no delayed spillover. See the sections below, `docs/`, and `app.py`.
-2. **Customer-exposure pilot (feasibility only, no interface yet):** can we build a trustworthy "who depends on this company?" dataset from SEC filings, with percentages of revenue, fiscal years and filing evidence? See [exposure_pilot/docs/PILOT_REPORT.md](exposure_pilot/docs/PILOT_REPORT.md). Verdict: accuracy and multi-year tracking pass, coverage does not yet.
+2. **Customer-exposure pilot (feasibility only, no interface yet):** can we build a trustworthy "who depends on this company?" dataset from SEC filings, with percentages of revenue, fiscal years and filing evidence? See [exposure_pilot/docs/PILOT_REPORT.md](exposure_pilot/docs/PILOT_REPORT.md) and its [iteration 2 follow-up](exposure_pilot/docs/ITERATION2_REPORT.md). Verdict: accuracy and multi-year tracking pass, coverage does not yet.
 
 ## Part 1 headline result: event study
 | | |

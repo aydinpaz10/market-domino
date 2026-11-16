@@ -1,0 +1,61 @@
+id,verdict,issue,ticker_ok,note
+301,correct,,yes,Table: Stellantis 10% of 2025 net sales
+302,correct,,na,Petrobras 22% of 2025 operating revenues
+303,correct,,na,ANI (formerly Alimera) 54.8% of 2025 revenues
+304,correct,,na,GPM 37% of FY2026 total revenues
+305,incorrect,wrong_entity,yes,Supplier itself; 48% is North America sales share
+306,correct,,yes,McKesson 10% of 2025 revenues
+307,correct,,yes,Natera 30% of 2024 revenue
+308,correct,,yes,EOG 12.1% of 2025 revenue
+309,correct,,na,Bayer 14.4% of 2025 gross revenues
+310,correct,,yes,Amazon ~20% of FY2026 consolidated sales
+311,unverified,,yes,2024 over 10% stated but 17% not in evidence
+312,correct,,yes,Lowe's ~20% of 2025 net sales
+313,incorrect,geography,yes,"North American operations, not a customer"
+314,correct,,yes,Biogen 11% 2024 revenue column
+315,correct,,yes,Target 12% of FY2026 net sales
+316,correct,,yes,ExxonMobil 15% of FY2026 sales
+317,correct,,na,Martin Resource Management 15% of 2025 revenues
+318,correct,,na,Fred Meyer 13% of FY2026 net revenues
+319,correct,,yes,HP ~10% of FY2025 revenue
+320,incorrect,wrong_basis,na,"Vendor share of cost of revenue, not customer"
+321,correct,,yes,GM 19% of 2025 net sales
+322,correct,,na,Digicomm 53.1% of 2025 revenue
+323,correct,,na,ConMed Linvatec 33% of FY2026 net sales
+324,incorrect,wrong_year,na,"10.6% is 2024, not 2025"
+325,correct,,na,Ascensia 53% of 2025 total revenue
+326,correct,,yes,DaVita 25% of 2025 gross revenues
+327,correct,,yes,RTX 27% of FY2026 net sales
+328,incorrect,wrong_year,na,12.5% stated for year ended 2024
+329,incorrect,aggregate,yes,Amazon plus Walmart 34% of segment sales
+330,correct,,yes,Target 28% of 2025 total revenue
+331,incorrect,aggregate,yes,Amazon plus Walmart 34% of segment sales
+332,incorrect,garbage_label,na,TD Group is supplier itself; 59.2% is gross margin
+333,correct,,yes,Elevance 13.3% of 2025 revenue
+334,incorrect,wrong_year,yes,"10.3% is fiscal 2023, below 10% in 2025"
+335,correct,,yes,Cencora 18% of 2025 revenue
+336,incorrect,wrong_year,yes,22.5% is 2023; 2025 CGI was 10.8%
+337,correct,,yes,Northrop 23% of 2025 net revenue
+338,correct,,yes,Amazon 7.02% of 2024 total revenue
+339,incorrect,wrong_percent,yes,"CVS affiliates 15% in 2025, not 13%"
+340,unverified,,na,"Cardinal 20% of gross product revenues, not total revenue"
+341,correct,,yes,Walmart ~14% of 2025 net revenue
+342,unverified,,na,96% of product revenue; total revenue basis not shown
+343,incorrect,anonymous_label,no,Customer A unnamed; Mobileye not in evidence
+344,correct,,yes,Humana 13% of FY2026 total revenue
+345,correct,,na,Volkswagen 13% of 2025 net sales
+346,incorrect,wrong_basis,yes,"Westlake share of OpCo segment sales, no percent"
+347,incorrect,wrong_basis,yes,37.1% of security division product sales
+348,incorrect,wrong_year,na,"Mackay over 10% at 2024, not 2025"
+349,correct,,na,Benesse over 10% of 2025 revenue
+350,correct,,yes,Macy's ~10% of 2025 net sales
+351,correct,,yes,Avnet 23% of 2025 revenue
+352,incorrect,aggregate,na,Oxy and Devon combined 59%
+353,incorrect,anonymous_label,na,Unnamed individual Global OEM
+354,incorrect,wrong_year,na,Renault 10% only in 2023
+355,correct,,yes,Cencora 22% of 2025 net revenues
+356,correct,,yes,Centene 7.6% of 2025 revenue
+357,correct,,yes,Ford 11% of fiscal 2025 net sales
+358,correct,,na,REI ~10% of 2025 sales
+359,correct,,yes,McKesson 12% of 2024 gross revenues
+360,correct,,yes,Walmart 41% of FY2026 net sales
