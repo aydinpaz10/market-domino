@@ -24,6 +24,9 @@ An interactive supply-chain intelligence project. It maps **named supplier→cus
 A phase 1 hint of a delayed *reversal* disappeared after controlling look-ahead bias, enlarging the sample and clustering errors.
 Details: [docs/PHASE2_RESULTS.md](docs/PHASE2_RESULTS.md) · paper: [docs/PAPER.md](docs/PAPER.md) · method: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
+## Deployment
+The app is ready to deploy but **not deployed**; the repository is private. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the hosting recommendation and launch checklist, and [docs/QA_REPORT.md](docs/QA_REPORT.md) for the final QA.
+
 ## Run the app
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # app only; use requirements-research.txt to rerun the pipeline
