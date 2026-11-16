@@ -1,0 +1,7 @@
+# Full research pipeline (data collection, event study, statistics). Includes the app dependencies.
+-r requirements.txt
+scipy
+statsmodels
+yfinance
+requests
+pandas_datareader

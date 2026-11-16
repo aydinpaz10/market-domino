@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-import streamlit.components.v1 as components
 from pyvis.network import Network
 
 D = pathlib.Path(__file__).parent.parent / "app_data"
@@ -57,6 +56,8 @@ with tab_over:
     )
     st.info("A clean null result is still a result: the data can rule out large effects, not small ones. "
             "See **Method & limits** for what could still hide an effect (e.g., small suppliers selling to mega-cap customers).")
+    st.caption("This is a statistical test of a research question, not a trading signal or a prediction of any stock's price. "
+               "Same-day co-movement is measured after the fact; no trading strategy, costs or implementation were tested.")
     deg = pd.DataFrame({"ticker": list(G.nodes), "customers": [G.out_degree(n) for n in G.nodes], "suppliers": [G.in_degree(n) for n in G.nodes]})
     deg["firm"] = deg.ticker.map(nm); top = deg.assign(total=deg.customers + deg.suppliers).sort_values("total", ascending=False).head(12)
     st.subheader("Most connected firms in the dataset")
@@ -86,7 +87,7 @@ with tab_net:
     with right:
         html = net.generate_html().replace("</body>", "<script>function _f(){try{network.redraw();network.fit();}catch(e){}}"
                                            "window.addEventListener('resize',_f);[300,900,1800,3000].forEach(t=>setTimeout(_f,t));</script></body>")
-        components.html(html, height=540)
+        st.iframe(html, height=540)  # html is generated locally by pyvis from our own data
     st.subheader(f"Relationships for {label(sel)}")
     rel = pairs[(pairs.supplier == sel) | (pairs.customer == sel)].copy()
     if rel.empty:

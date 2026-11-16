@@ -26,7 +26,7 @@ Details: [docs/PHASE2_RESULTS.md](docs/PHASE2_RESULTS.md) · paper: [docs/PAPER.
 
 ## Run the app
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # app only; use requirements-research.txt to rerun the pipeline
 .venv/bin/streamlit run app.py
 ```
 Tabs: overview · company network (NetworkX + pyvis, with filing citations) · earnings-event explorer · statistical results · method and limits.
