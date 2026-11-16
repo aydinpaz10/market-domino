@@ -18,7 +18,8 @@ export function AnimatedNumber({ value, decimals = 0, suffix = "" }: { value: nu
   return <span ref={ref} className="tnum">{v.toFixed(decimals)}{suffix}</span>;
 }
 
-export function ConfidenceChip({ confirmed, compact = false }: { confirmed: boolean; compact?: boolean }) {
+export function ConfidenceChip({ confirmed, compact = false, source }: { confirmed: boolean; compact?: boolean; source?: string }) {
+  if (source === "v2t") return <span className="chip chip-ok" title="The percentage was read from a sentence in the filing text that names the customer. That sentence is shown as evidence."><span className="h-1.5 w-1.5 rounded-full bg-ok" />{compact ? "Read from text" : "Verified · read from text"}</span>;
   return confirmed
     ? <span className="chip chip-ok" title="The customer's name and this percentage were found together in the filing text."><span className="h-1.5 w-1.5 rounded-full bg-ok" />{compact ? "Text-confirmed" : "Verified · text-confirmed"}</span>
     : <span className="chip chip-brand" title="Reported in the filing's structured XBRL data. No matching passage was found in the text to display."><span className="h-1.5 w-1.5 rounded-full border border-brand" />{compact ? "XBRL tag" : "Verified · XBRL tag"}</span>;

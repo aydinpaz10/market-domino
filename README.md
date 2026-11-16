@@ -36,7 +36,9 @@ npm run start        # serve the built site at http://localhost:3000
 npm run test:data    # integrity checks on the exported data
 ```
 
-To refresh the site's data after changing the research outputs: `.venv/bin/python exposure_pilot/scripts/16_export_web_data.py`. Design rationale: [docs/FRONTEND.md](docs/FRONTEND.md).
+Coverage work (audit, targets, validation, results): [docs/COVERAGE_EXPANSION.md](docs/COVERAGE_EXPANSION.md). Tests: `npm test` runs the data-integrity and search-regression checks.
+
+To refresh the site's data after changing the research outputs (this replaces the earlier `16_export_web_data.py`, which is kept for reproducibility): `.venv/bin/python exposure_pilot/scripts/15_build_app_data.py && .venv/bin/python exposure_pilot/scripts/28_export_web_v2.py`. Design rationale: [docs/FRONTEND.md](docs/FRONTEND.md).
 
 ## Deployment
 The app is ready to deploy but **not deployed**; the repository is private. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the hosting recommendation and launch checklist, and [docs/QA_REPORT.md](docs/QA_REPORT.md) for the final QA.

@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "npx serve out -l 3000",
     "typecheck": "tsc --noEmit",
-    "test:data": "node scripts/check-data.mjs"
+    "test:data": "node scripts/check-data.mjs",
+    "test:search": "node scripts/check-search.mjs",
+    "test": "npm run test:data && npm run test:search"
   },
   "dependencies": {
     "d3-force": "^3.0.1",

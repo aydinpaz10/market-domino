@@ -1,0 +1,157 @@
+ticker,name,verified_as_customer,verified_as_supplier,lead_rows,in_index,in_universe,state
+AAPL,Apple,2,0,2,True,True,verified_relationships
+MSFT,Microsoft,1,0,1,True,True,verified_relationships
+AMZN,Amazon,12,0,4,True,True,verified_relationships
+GOOGL,Alphabet,1,0,0,True,False,verified_relationships
+META,Meta Platforms,0,0,0,False,True,filer_processed_no_named_customers
+NVDA,NVIDIA,1,0,0,True,True,verified_relationships
+TSLA,Tesla,0,0,1,False,False,leads_only
+NFLX,Netflix,0,0,0,False,True,filer_processed_no_named_customers
+AMD,Advanced Micro Devices,0,0,0,False,True,filer_processed_no_named_customers
+INTC,Intel,1,2,0,True,True,verified_relationships
+QCOM,Qualcomm,0,0,1,False,True,leads_only
+AVGO,Broadcom,0,0,0,False,True,filer_processed_no_named_customers
+ORCL,Oracle,1,0,0,True,True,verified_relationships
+CRM,Salesforce,0,0,0,False,True,filer_processed_no_named_customers
+ADBE,Adobe,0,0,0,False,True,filer_processed_no_named_customers
+CSCO,Cisco,1,0,0,True,True,verified_relationships
+IBM,IBM,0,0,0,False,False,not_in_universe
+DELL,Dell Technologies,1,0,0,True,True,verified_relationships
+HPQ,HP Inc,1,0,1,True,True,verified_relationships
+HPE,Hewlett Packard Enterprise,0,0,0,False,False,not_in_universe
+MU,Micron,0,0,0,False,True,filer_processed_no_named_customers
+TSM,TSMC,2,0,0,True,False,verified_relationships
+TXN,Texas Instruments,0,0,0,False,True,filer_processed_no_named_customers
+AMAT,Applied Materials,2,0,0,True,True,verified_relationships
+LRCX,Lam Research,1,0,0,True,True,verified_relationships
+WMT,Walmart,24,0,14,True,True,verified_relationships
+TGT,Target,2,0,3,True,True,verified_relationships
+COST,Costco,2,0,1,True,True,verified_relationships
+HD,Home Depot,7,0,1,True,True,verified_relationships
+LOW,Lowe's,4,0,1,True,True,verified_relationships
+KR,Kroger,1,0,0,True,True,verified_relationships
+DG,Dollar General,2,0,0,True,True,verified_relationships
+DLTR,Dollar Tree,0,0,0,False,True,filer_processed_no_named_customers
+BBY,Best Buy,0,0,1,False,True,leads_only
+CVS,CVS Health,0,0,1,False,True,leads_only
+WBA,Walgreens,0,0,0,False,False,no_sec_ticker
+MCK,McKesson,13,0,1,True,True,verified_relationships
+CAH,Cardinal Health,13,0,2,True,True,verified_relationships
+COR,Cencora,9,0,0,True,True,verified_relationships
+NKE,Nike,0,0,1,False,True,leads_only
+SBUX,Starbucks,0,0,0,False,True,filer_processed_no_named_customers
+MCD,McDonald's,1,0,1,True,False,verified_relationships
+KO,Coca-Cola,1,0,0,True,True,verified_relationships
+PEP,PepsiCo,1,1,0,True,True,verified_relationships
+PG,Procter & Gamble,0,0,1,False,True,leads_only
+KHC,Kraft Heinz,0,1,0,True,True,verified_relationships
+MDLZ,Mondelez,0,0,0,False,True,filer_processed_no_named_customers
+GIS,General Mills,0,1,0,True,True,verified_relationships
+JNJ,Johnson & Johnson,0,0,0,False,True,filer_processed_no_named_customers
+PFE,Pfizer,1,3,0,True,True,verified_relationships
+MRK,Merck,0,0,0,False,False,not_in_universe
+ABBV,AbbVie,1,0,0,True,False,verified_relationships
+LLY,Eli Lilly,0,0,1,False,True,leads_only
+UNH,UnitedHealth,0,0,2,False,True,leads_only
+ELV,Elevance Health,1,0,0,True,True,verified_relationships
+HUM,Humana,2,0,1,True,True,verified_relationships
+CNC,Centene,2,0,0,True,False,verified_relationships
+F,Ford,3,0,0,True,False,verified_relationships
+GM,General Motors,4,0,1,True,True,verified_relationships
+STLA,Stellantis,2,0,1,True,False,verified_relationships
+TM,Toyota,0,0,0,False,False,not_in_universe
+HMC,Honda,0,0,0,False,False,not_in_universe
+BA,Boeing,1,0,1,True,False,verified_relationships
+LMT,Lockheed Martin,3,0,1,True,True,verified_relationships
+RTX,RTX,4,0,0,True,True,verified_relationships
+NOC,Northrop Grumman,4,0,0,True,True,verified_relationships
+GD,General Dynamics,0,0,0,False,True,filer_processed_no_named_customers
+GE,GE Aerospace,1,0,0,True,True,verified_relationships
+HON,Honeywell,0,0,0,False,True,filer_processed_no_named_customers
+CAT,Caterpillar,0,0,0,False,True,filer_processed_no_named_customers
+DE,Deere,1,0,1,True,True,verified_relationships
+UPS,UPS,0,1,0,True,True,verified_relationships
+FDX,FedEx,0,0,1,False,True,leads_only
+XOM,ExxonMobil,4,0,1,True,True,verified_relationships
+CVX,Chevron,2,0,0,True,True,verified_relationships
+COP,ConocoPhillips,0,0,0,False,False,not_in_universe
+PSX,Phillips 66,2,0,0,True,False,verified_relationships
+MPC,Marathon Petroleum,0,0,0,False,True,filer_processed_no_named_customers
+T,AT&T,0,0,2,False,False,leads_only
+VZ,Verizon,5,0,0,True,True,verified_relationships
+TMUS,T-Mobile,3,0,0,True,False,verified_relationships
+CMCSA,Comcast,3,0,0,True,False,verified_relationships
+DIS,Disney,0,0,0,False,True,filer_processed_no_named_customers
+CHTR,Charter Communications,0,0,1,False,True,leads_only
+JPM,JPMorgan,0,0,0,False,False,not_in_universe
+BAC,Bank of America,0,0,0,False,False,not_in_universe
+WFC,Wells Fargo,0,0,0,False,False,not_in_universe
+GS,Goldman Sachs,0,0,0,False,False,not_in_universe
+V,Visa,0,0,0,False,True,filer_processed_no_named_customers
+MA,Mastercard,1,0,0,True,True,verified_relationships
+PYPL,PayPal,0,0,0,False,True,filer_processed_no_named_customers
+UBER,Uber,0,0,0,False,True,filer_processed_no_named_customers
+ABNB,Airbnb,0,0,0,False,True,filer_processed_no_named_customers
+BKNG,Booking Holdings,1,0,0,True,False,verified_relationships
+EBAY,eBay,0,0,0,False,True,filer_processed_no_named_customers
+SHOP,Shopify,0,0,0,False,True,filer_processed_no_named_customers
+SPOT,Spotify,0,0,0,False,False,not_in_universe
+EL,Estee Lauder,0,0,0,False,True,filer_processed_no_named_customers
+CL,Colgate-Palmolive,0,1,0,True,True,verified_relationships
+KMB,Kimberly-Clark,0,0,2,False,True,leads_only
+GPC,Genuine Parts,0,0,0,False,True,filer_processed_no_named_customers
+TJX,TJX,1,0,0,True,True,verified_relationships
+ROST,Ross Stores,0,0,0,False,False,not_in_universe
+M,Macy's,0,0,1,False,True,leads_only
+KSS,Kohl's,0,0,0,False,True,filer_processed_no_named_customers
+ULTA,Ulta Beauty,0,0,0,False,True,filer_processed_no_named_customers
+LULU,Lululemon,0,0,0,False,False,not_in_universe
+DAL,Delta Air Lines,1,0,0,True,True,verified_relationships
+AAL,American Airlines,1,0,0,True,False,verified_relationships
+UAL,United Airlines,1,0,0,True,True,verified_relationships
+MAR,Marriott,0,0,0,False,True,filer_processed_no_named_customers
+HLT,Hilton,0,0,0,False,True,filer_processed_no_named_customers
+LVS,Las Vegas Sands,0,0,0,False,True,filer_processed_no_named_customers
+MGM,MGM Resorts,1,0,0,True,True,verified_relationships
+CZR,Caesars,1,0,0,True,True,verified_relationships
+SYY,Sysco,0,0,0,False,True,filer_processed_no_named_customers
+USFD,US Foods,1,0,0,True,True,verified_relationships
+ADM,Archer-Daniels-Midland,0,0,0,False,True,filer_processed_no_named_customers
+TSN,Tyson Foods,0,1,0,True,True,verified_relationships
+HSY,Hershey,0,0,0,False,True,filer_processed_no_named_customers
+CPB,Campbell's,0,1,0,True,True,verified_relationships
+SJM,J.M. Smucker,0,0,0,False,True,filer_processed_no_named_customers
+MKC,McCormick,0,0,0,False,False,not_in_universe
+CLX,Clorox,0,0,0,False,True,filer_processed_no_named_customers
+CHD,Church & Dwight,0,0,0,False,True,filer_processed_no_named_customers
+BDX,Becton Dickinson,0,0,0,False,True,filer_processed_no_named_customers
+MDT,Medtronic,0,0,0,False,True,filer_processed_no_named_customers
+ABT,Abbott,0,0,0,False,True,filer_processed_no_named_customers
+TMO,Thermo Fisher,0,0,0,False,True,filer_processed_no_named_customers
+DHR,Danaher,0,0,0,False,True,filer_processed_no_named_customers
+ISRG,Intuitive Surgical,0,0,0,False,True,filer_processed_no_named_customers
+GILD,Gilead,2,3,0,True,True,verified_relationships
+AMGN,Amgen,0,0,0,False,True,filer_processed_no_named_customers
+BMY,Bristol-Myers Squibb,0,0,0,False,False,not_in_universe
+REGN,Regeneron,0,0,0,False,True,filer_processed_no_named_customers
+VRTX,Vertex,0,0,0,False,True,filer_processed_no_named_customers
+MRNA,Moderna,1,1,0,True,True,verified_relationships
+BIIB,Biogen,1,0,0,True,True,verified_relationships
+ZTS,Zoetis,0,0,0,False,True,filer_processed_no_named_customers
+CI,Cigna,0,0,0,False,True,filer_processed_no_named_customers
+HCA,HCA Healthcare,0,0,0,False,False,not_in_universe
+ANET,Arista Networks,0,0,0,False,True,filer_processed_no_named_customers
+PANW,Palo Alto Networks,0,0,0,False,True,filer_processed_no_named_customers
+NOW,ServiceNow,0,0,0,False,True,filer_processed_no_named_customers
+SNOW,Snowflake,0,0,0,False,True,filer_processed_no_named_customers
+PLTR,Palantir,0,0,0,False,True,filer_processed_no_named_customers
+SMCI,Super Micro Computer,0,0,0,False,True,filer_processed_no_named_customers
+CRWV,CoreWeave,0,0,1,False,True,leads_only
+APH,Amphenol,0,0,0,False,True,filer_processed_no_named_customers
+JBL,Jabil,0,0,0,False,True,filer_processed_no_named_customers
+FLEX,Flex,0,0,0,False,True,filer_processed_no_named_customers
+GLW,Corning,0,0,0,False,True,filer_processed_no_named_customers
+SWKS,Skyworks,0,0,0,False,True,filer_processed_no_named_customers
+QRVO,Qorvo,0,1,1,True,True,verified_relationships
+KLAC,KLA,0,0,0,False,True,filer_processed_no_named_customers
+ASML,ASML,0,0,0,False,False,not_in_universe

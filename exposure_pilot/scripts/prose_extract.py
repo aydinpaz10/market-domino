@@ -14,7 +14,7 @@ CHAIN = re.compile(rf"((?:{CAP}(?:\s+(?:and|&|of|de|the|del)\s+|\s+|,\s+(?:and\s
 LEAD = set("the sales revenue revenues our net total customer customers fiscal year company in during for and with from to by of as a an each both two three one largest top major also additionally however accordingly specifically notably january february march april may june july august september october november december q1 q2 q3 q4 first second third fourth quarter".split())
 BAD_NAME = re.compile(r"^(we|our|us|the company|company|it|its|this|that|these|those|revenue|revenues|sales|net|total|none|no|all|each|which|customer|customers|other|others|united states|u\.?s\.?|international|domestic)$", re.I)
 REJECT_CTX = re.compile(r"\b(no (?:other )?customers?|none of our customers|any (?:single )?customer|a customer|one customer|customers? that|customers? who|each of)\b", re.I)
-GOVT = re.compile(r"(government|department|agency|army|navy|air force|medicare|medicaid|federal)", re.I)
+GOVT = re.compile(r"(government|department|agency|army|navy|air force|medicare|medicaid|federal|\bDoW\b|\bDoD\b|\bDHS\b)", re.I)
 
 def clean_chain(s):
     toks = s.split()
@@ -69,7 +69,7 @@ def extract_prose(text, window=260):
         multi_year = len(pcts) > 1 and not resp
         yrs = [int(y) for y in re.findall(r"\b(20[12]\d)\b", after_pct[: 260])]
         ymatch = len(pcts) > 1 and len(names) == 1 and len(yrs) >= len(pcts) and (yrs[: len(pcts)] == sorted(yrs[: len(pcts)], reverse=True) or yrs[: len(pcts)] == sorted(yrs[: len(pcts)]))
-        if re.search(r"\b(aggregate|combined|collectively|together)\b", text[max(0, m.start() - 160): m.end() + 200], re.I) or re.search(r"\b(top|largest|biggest)\s+(?:(?:two|three|four|five|ten|\d+)\s+)", seg, re.I): continue
+        if (len(names) > 1 and re.search(r"\b(aggregate|combined|collectively|together)\b", text[max(0, m.start() - 160): m.end() + 200], re.I)) or re.search(r"\b(top|largest|biggest)\s+(?:(?:two|three|four|five|ten|\d+)\s+)", seg, re.I): continue
         if re.search(r"internal control over financial reporting|of (?:our )?total assets|excluded from|acquisition of|end[- ]markets?|joint venture|categor(?:y|ies)", ctx, re.I): continue
         if resp and len(names) < len(pcts): continue
         if len(names) == len(pcts) and (resp or len(names) == 1): pairs = list(zip(names, pcts)); mode = "single" if len(names) == 1 and not multi_year else "respectively"

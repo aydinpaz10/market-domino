@@ -61,7 +61,7 @@ export function Screener({ pairs, industries }: { pairs: Pair[]; industries: str
               <td className="text-muted"><span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full" style={{ background: colorFor(r.industry) }} />{r.industry}</span></td>
               <td><Link href={`/company/${r.top.customer}/`} className="hover:text-brand">{r.top.customerName}</Link></td>
               <td className="num font-semibold">{fmtPct(r.top.latestPct)}</td><td className="num text-muted">{r.n}</td><td className="num text-muted" title="Lower bound: only disclosed, matched customers">{fmtPct(r.sum)}</td>
-              <td><Sparkline values={r.top.trend.map((x) => x[1])} color={colorFor(r.industry)} /></td><td className="num text-muted">{r.years}</td><td><ConfidenceChip confirmed={r.confirmed} compact /></td></tr>))}</tbody></table>
+              <td><Sparkline values={r.top.trend.map((x) => x[1])} color={colorFor(r.industry)} /></td><td className="num text-muted">{r.years}</td><td><ConfidenceChip confirmed={r.confirmed} compact source={r.top.source} /></td></tr>))}</tbody></table>
         ) : (
           <table className="table-x min-w-[720px]"><thead><tr><Th k="name">Customer</Th><Th k="n">Dependent suppliers</Th><Th k="med">Median share</Th><Th k="max">Highest</Th><Th k="big">At or above 25%</Th><th>Most dependent supplier</th></tr></thead>
             <tbody>{cRows.map((r) => (<tr key={r.t}><td><Link href={`/company/${r.t}/`} className="group flex items-center gap-2.5"><span className="num w-14 shrink-0 text-xs text-brand">{r.t}</span><span className="font-medium group-hover:text-brand">{r.name}</span></Link></td>

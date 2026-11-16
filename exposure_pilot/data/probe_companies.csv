@@ -1,0 +1,157 @@
+ticker,name,aliases
+AAPL,Apple,Apple Inc|iPhone maker
+MSFT,Microsoft,Microsoft Corporation|Azure
+AMZN,Amazon,Amazon.com|AWS|Amazon Web Services
+GOOGL,Alphabet,Google|YouTube|Alphabet Inc
+META,Meta Platforms,Facebook|Instagram|Meta
+NVDA,NVIDIA,Nvidia Corporation
+TSLA,Tesla,Tesla Inc|Tesla Motors
+NFLX,Netflix,
+AMD,Advanced Micro Devices,AMD
+INTC,Intel,Intel Corporation
+QCOM,Qualcomm,
+AVGO,Broadcom,
+ORCL,Oracle,
+CRM,Salesforce,
+ADBE,Adobe,
+CSCO,Cisco,Cisco Systems
+IBM,IBM,International Business Machines
+DELL,Dell Technologies,Dell
+HPQ,HP Inc,Hewlett-Packard|HP
+HPE,Hewlett Packard Enterprise,HPE
+MU,Micron,Micron Technology
+TSM,TSMC,Taiwan Semiconductor
+TXN,Texas Instruments,
+AMAT,Applied Materials,
+LRCX,Lam Research,
+WMT,Walmart,Wal-Mart|Sam's Club|Walmart Inc
+TGT,Target,Target Corporation
+COST,Costco,Costco Wholesale
+HD,Home Depot,The Home Depot
+LOW,Lowe's,Lowes
+KR,Kroger,
+DG,Dollar General,
+DLTR,Dollar Tree,
+BBY,Best Buy,
+CVS,CVS Health,CVS Caremark|Caremark
+WBA,Walgreens,Walgreens Boots Alliance
+MCK,McKesson,
+CAH,Cardinal Health,
+COR,Cencora,AmerisourceBergen
+NKE,Nike,
+SBUX,Starbucks,
+MCD,McDonald's,McDonalds
+KO,Coca-Cola,Coca Cola|Coke
+PEP,PepsiCo,Pepsi
+PG,Procter & Gamble,P&G
+KHC,Kraft Heinz,
+MDLZ,Mondelez,
+GIS,General Mills,
+JNJ,Johnson & Johnson,J&J
+PFE,Pfizer,
+MRK,Merck,
+ABBV,AbbVie,
+LLY,Eli Lilly,Lilly
+UNH,UnitedHealth,UnitedHealthcare|UnitedHealth Group|Optum
+ELV,Elevance Health,Anthem
+HUM,Humana,
+CNC,Centene,
+F,Ford,Ford Motor
+GM,General Motors,GM
+STLA,Stellantis,Chrysler|FCA
+TM,Toyota,Toyota Motor
+HMC,Honda,
+BA,Boeing,
+LMT,Lockheed Martin,
+RTX,RTX,Raytheon|Pratt & Whitney
+NOC,Northrop Grumman,
+GD,General Dynamics,
+GE,GE Aerospace,General Electric
+HON,Honeywell,
+CAT,Caterpillar,
+DE,Deere,John Deere
+UPS,UPS,United Parcel Service
+FDX,FedEx,Federal Express
+XOM,ExxonMobil,Exxon
+CVX,Chevron,
+COP,ConocoPhillips,
+PSX,Phillips 66,
+MPC,Marathon Petroleum,
+T,AT&T,
+VZ,Verizon,Verizon Wireless
+TMUS,T-Mobile,
+CMCSA,Comcast,
+DIS,Disney,Walt Disney
+CHTR,Charter Communications,
+JPM,JPMorgan,JPMorgan Chase
+BAC,Bank of America,
+WFC,Wells Fargo,
+GS,Goldman Sachs,
+V,Visa,
+MA,Mastercard,
+PYPL,PayPal,
+UBER,Uber,
+ABNB,Airbnb,
+BKNG,Booking Holdings,Booking.com
+EBAY,eBay,
+SHOP,Shopify,
+SPOT,Spotify,
+EL,Estee Lauder,
+CL,Colgate-Palmolive,Colgate
+KMB,Kimberly-Clark,
+GPC,Genuine Parts,
+TJX,TJX,TJ Maxx
+ROST,Ross Stores,
+M,Macy's,Macys
+KSS,Kohl's,
+ULTA,Ulta Beauty,
+LULU,Lululemon,
+DAL,Delta Air Lines,Delta
+AAL,American Airlines,
+UAL,United Airlines,
+MAR,Marriott,
+HLT,Hilton,
+LVS,Las Vegas Sands,
+MGM,MGM Resorts,
+CZR,Caesars,
+SYY,Sysco,
+USFD,US Foods,
+ADM,Archer-Daniels-Midland,ADM
+TSN,Tyson Foods,Tyson
+HSY,Hershey,
+CPB,Campbell's,Campbell Soup
+SJM,J.M. Smucker,Smucker
+MKC,McCormick,
+CLX,Clorox,
+CHD,Church & Dwight,
+BDX,Becton Dickinson,
+MDT,Medtronic,
+ABT,Abbott,Abbott Laboratories
+TMO,Thermo Fisher,
+DHR,Danaher,
+ISRG,Intuitive Surgical,
+GILD,Gilead,
+AMGN,Amgen,
+BMY,Bristol-Myers Squibb,Bristol Myers
+REGN,Regeneron,
+VRTX,Vertex,
+MRNA,Moderna,
+BIIB,Biogen,
+ZTS,Zoetis,
+CI,Cigna,Express Scripts
+HCA,HCA Healthcare,
+ANET,Arista Networks,
+PANW,Palo Alto Networks,
+NOW,ServiceNow,
+SNOW,Snowflake,
+PLTR,Palantir,
+SMCI,Super Micro Computer,Supermicro
+CRWV,CoreWeave,
+APH,Amphenol,
+JBL,Jabil,
+FLEX,Flex,Flextronics
+GLW,Corning,
+SWKS,Skyworks,
+QRVO,Qorvo,
+KLAC,KLA,
+ASML,ASML,

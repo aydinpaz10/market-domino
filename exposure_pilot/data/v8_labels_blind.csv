@@ -1,0 +1,131 @@
+id,verdict,issue,ticker_ok,note
+701,correct,,yes,Evidence shows named customer
+702,incorrect,other,yes,"Executive bio mention, not customer of supplier"
+703,correct,,yes,Evidence shows named customer
+704,incorrect,other,yes,"Executive bio mention, not customer of supplier"
+705,correct,,yes,Evidence shows named customer
+706,correct,,yes,YouTube 18% in 2025
+707,correct,,yes,Evidence shows named customer
+708,correct,,yes,Evidence shows named customer
+709,correct,,yes,Evidence shows named customer
+710,correct,,yes,Evidence shows named customer
+711,unverified,,yes,Evidence lacks customer percentage text
+712,incorrect,wrong_direction,yes,Nike is a vendor of Shoe Carnival
+713,correct,,yes,Evidence shows named customer
+714,correct,,yes,Evidence shows named customer
+715,correct,,yes,Evidence shows named customer
+716,incorrect,wrong_entity,yes,"Customers of WaterBridge, not LandBridge"
+717,correct,,yes,Evidence shows named customer
+718,incorrect,wrong_direction,yes,HP listed as OEM supplier agreement
+719,incorrect,wrong_year,yes,"22% is year ended 2025, claim fy 2026"
+720,correct,,yes,Evidence shows named customer
+721,correct,,yes,Evidence shows named customer
+722,correct,,yes,Evidence shows named customer
+723,correct,,yes,Evidence shows named customer
+724,unverified,,yes,Evidence empty
+725,correct,,yes,Evidence shows named customer
+726,correct,,yes,Evidence shows named customer
+727,correct,,yes,Evidence shows named customer
+728,correct,,yes,Evidence shows named customer
+729,correct,,yes,Evidence shows named customer
+730,correct,,yes,Evidence shows named customer
+731,correct,,yes,Evidence shows named customer
+732,correct,,yes,Evidence shows named customer
+733,correct,,yes,Evidence shows named customer
+734,correct,,yes,Evidence shows named customer
+735,correct,,yes,Evidence shows named customer
+736,incorrect,aggregate,yes,"74% combined Walmart, Costco, Amazon"
+737,incorrect,other,yes,"Executive bio mention, not customer of supplier"
+738,correct,,yes,Evidence shows named customer
+739,correct,,yes,Evidence shows named customer
+740,incorrect,wrong_entity,yes,"Customers of WaterBridge, not LandBridge"
+741,correct,,yes,Evidence shows named customer
+742,correct,,yes,Evidence shows named customer
+743,correct,,yes,Evidence shows named customer
+744,correct,,yes,Evidence shows named customer
+745,correct,,yes,Evidence shows named customer
+746,correct,,yes,Evidence shows named customer
+747,correct,,no,DoW is a federal customer; ticker DOW is Dow Inc
+748,correct,,yes,Evidence shows named customer
+749,correct,,yes,Evidence shows named customer
+750,correct,,yes,Evidence shows named customer
+751,correct,,yes,Evidence shows named customer
+752,correct,,yes,Evidence shows named customer
+753,unverified,,yes,Evidence lacks customer percentage text
+754,incorrect,wrong_basis,yes,"Percent of product revenues, not total revenue"
+755,correct,,yes,Evidence shows named customer
+756,correct,,yes,Evidence shows named customer
+757,incorrect,wrong_basis,yes,"Payment processor/app store, not customer share"
+758,unverified,,yes,Evidence lacks customer percentage text
+759,correct,,yes,Evidence shows named customer
+760,correct,,yes,Evidence shows named customer
+761,correct,,yes,Evidence shows named customer
+762,correct,,yes,Evidence shows named customer
+763,correct,,yes,Evidence shows named customer
+764,correct,,yes,Evidence shows named customer
+765,incorrect,other,yes,Only prospective customers
+766,correct,,yes,Evidence shows named customer
+767,incorrect,wrong_direction,yes,E-commerce platform where customers sell
+768,correct,,yes,Evidence shows named customer
+769,unverified,,yes,Evidence empty
+770,correct,,yes,Evidence shows named customer
+771,correct,,yes,Evidence shows named customer
+772,correct,,yes,Evidence shows named customer
+773,incorrect,wrong_year,yes,22.5% was 2023; 2025 not shown for CGI
+774,correct,,yes,Evidence shows named customer
+775,correct,,yes,Evidence shows named customer
+776,correct,,yes,Evidence shows named customer
+777,correct,,yes,Evidence shows named customer
+778,correct,,yes,Evidence shows named customer
+779,correct,,yes,Evidence shows named customer
+780,correct,,yes,Evidence shows named customer
+781,correct,,yes,Evidence shows named customer
+782,correct,,yes,Evidence shows named customer
+783,correct,,yes,Evidence shows named customer
+784,correct,,yes,Evidence shows named customer
+785,correct,,yes,Evidence shows named customer
+786,correct,,yes,Evidence shows named customer
+787,correct,,yes,Evidence shows named customer
+788,correct,,yes,Evidence shows named customer
+789,correct,,yes,Evidence shows named customer
+790,incorrect,wrong_year,yes,"21.5% is Fiscal 2025, claim fy 2026"
+791,incorrect,garbage_label,no,Label Diagnostics is a product line
+792,correct,,yes,Evidence shows named customer
+793,correct,,yes,Evidence shows named customer
+794,correct,,yes,Evidence shows named customer
+795,correct,,yes,Evidence shows named customer
+796,correct,,yes,Evidence shows named customer
+797,correct,,yes,Evidence shows named customer
+798,incorrect,wrong_basis,yes,"Payment processor/app store, not customer share"
+799,incorrect,wrong_direction,yes,"Card brands offered by bank, not customer"
+800,correct,,yes,Evidence shows named customer
+801,correct,,yes,Evidence shows named customer
+802,correct,,yes,Evidence shows named customer
+803,correct,,yes,Evidence shows named customer
+804,correct,,yes,Evidence shows named customer
+805,correct,,yes,Evidence shows named customer
+806,correct,,yes,Evidence shows named customer
+807,correct,,yes,Evidence shows named customer
+808,correct,,yes,Evidence shows named customer
+809,correct,,yes,Evidence shows named customer
+810,correct,,yes,Evidence shows named customer
+811,correct,,yes,Evidence shows named customer
+812,incorrect,wrong_year,yes,"10% is 2025, claim fy 2026"
+813,correct,,yes,Evidence shows named customer
+814,correct,,yes,Evidence shows named customer
+815,correct,,yes,Evidence shows named customer
+816,correct,,yes,Evidence shows named customer
+817,unverified,,yes,Evidence empty
+818,correct,,yes,Evidence shows named customer
+819,correct,,yes,Evidence shows named customer
+820,correct,,yes,Evidence shows named customer
+821,correct,,yes,Evidence shows named customer
+822,correct,,yes,Evidence shows named customer
+823,correct,,yes,Evidence shows named customer
+824,correct,,yes,Evidence shows named customer
+825,correct,,yes,Evidence shows named customer
+826,correct,,yes,Evidence shows named customer
+827,unverified,,yes,Evidence empty
+828,correct,,yes,Evidence shows named customer
+829,incorrect,wrong_direction,yes,Google Drive is a service provider
+830,unverified,,yes,Evidence lacks customer percentage text

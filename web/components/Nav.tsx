@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/", label: "Explorer" },
   { href: "/screener/", label: "Screener" },
   { href: "/simulator/", label: "Shock simulator" },
+  { href: "/documented/", label: "Documented links" },
   { href: "/leads/", label: "Unverified leads" },
   { href: "/research/", label: "Spillover study" },
   { href: "/method/", label: "Method" },
@@ -29,7 +30,7 @@ export function Nav() {
           <Link href="/" aria-label="Market Domino home" className="shrink-0 whitespace-nowrap"><Logo /></Link>
           <nav className="ml-4 hidden items-center gap-0.5 xl:flex" aria-label="Primary">
             {LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm transition ${active(l.href) ? "bg-white/[0.06] text-fg" : "text-muted hover:text-fg"}`}>{l.label}</Link>
+              <Link key={l.href} href={l.href} className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] transition ${active(l.href) ? "bg-white/[0.06] text-fg" : "text-muted hover:text-fg"}`}>{l.label}</Link>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-2">

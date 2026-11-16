@@ -6,11 +6,13 @@ import { colorFor } from "@/lib/industry";
 import { pct as fmtPct, poss, pp } from "@/lib/format";
 import { DependencyGraph } from "./DependencyGraph";
 import { ConfidenceChip, EvidenceQuote, SecButton, Sparkline, TrendChart } from "./ui";
+import { DocumentedSection } from "./DocumentedSection";
+import { StatusCards } from "./StatusCards";
 
 type Mode = "dependents" | "customers";
 const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
-export function Explorer({ company }: { company: Company }) {
+export function Explorer({ company, searched = 0 }: { company: Company; searched?: number }) {
   const hasD = company.dependents.length > 0, hasC = company.customers.length > 0;
   const [mode, setMode] = useState<Mode>(company.dependents.length >= company.customers.length ? "dependents" : "customers");
   const edges: Edge[] = mode === "dependents" ? company.dependents : company.customers;
@@ -18,6 +20,14 @@ export function Explorer({ company }: { company: Company }) {
   useEffect(() => { setSel(edges[0]?.ticker ?? null); setFyPick(null); }, [mode, company.ticker]); // eslint-disable-line react-hooks/exhaustive-deps
   const selected = edges.find((e) => e.ticker === sel) ?? null;
   const sorted = useMemo(() => [...edges].sort((a, b) => sort === "name" ? a.name.localeCompare(b.name) : sort === "change" ? (b.latestPct - b.firstPct) - (a.latestPct - a.firstPct) : b.latestPct - a.latestPct), [edges, sort]);
+  if (!hasD && !hasC) return (
+    <div className="container-x pt-10">
+      <div className="flex flex-wrap items-center gap-2"><span className="num chip chip-brand">{company.ticker}</span>{company.industry && <span className="chip"><span className="h-2 w-2 rounded-full" style={{ background: colorFor(company.industry) }} />{company.industry}</span>}</div>
+      <h1 className="mt-3 text-[clamp(2rem,4.2vw,3.2rem)] font-semibold leading-none tracking-[-0.035em]">{company.name}</h1><p className="mt-2 text-sm text-dim">{company.legalName}</p>
+      <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">No relationship with a verified revenue percentage is on file for {company.name}. Here is what is known.</p>
+      <div className="mt-8"><StatusCards name={company.name} ticker={company.ticker} ss={company.status?.asSupplier ?? "not_researched"} cs={company.status?.asCustomer ?? "searched_none"} searched={searched} /></div>
+      <DocumentedSection name={company.name} asCustomer={company.documented?.asCustomer ?? []} asSupplier={company.documented?.asSupplier ?? []} />
+    </div>);
   const stats = [
     { k: mode === "dependents" ? "Suppliers that depend on it" : "Disclosed customers", v: String(edges.length) },
     { k: "Median share of revenue", v: fmtPct(median(edges.map((e) => e.latestPct))) },
@@ -70,13 +80,14 @@ export function Explorer({ company }: { company: Company }) {
               <div className="flex items-start justify-between gap-3">
                 <div><div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: colorFor(selected.industry) }} /><h2 className="text-lg font-semibold tracking-tight">{selected.name}</h2></div>
                   <div className="mt-0.5 text-xs text-dim"><span className="num">{selected.ticker}</span>{selected.industry ? ` · ${selected.industry}` : ""}</div></div>
-                <ConfidenceChip confirmed={pt.confirmed} compact />
+                <ConfidenceChip confirmed={pt.confirmed} compact source={selected.source} />
               </div>
               <div className="mt-4 flex items-end gap-3"><div className="num text-5xl font-semibold leading-none tracking-tight text-brand">{fmtPct(pt.pct)}</div><div className="pb-1 text-xs leading-snug text-muted">of revenue<br />FY{pt.fy}{selected.series.length > 1 && <> · <span className={selected.latestPct - selected.firstPct >= 0 ? "text-warn" : "text-ok"}>{pp(selected.latestPct - selected.firstPct)}</span> since FY{selected.firstFy}</>}</div></div>
               <p className="mt-3 text-sm leading-relaxed text-fg/90">{sentence}</p>
               <div className="mt-4 rounded-xl border border-line bg-surface/50 px-2 pt-3 pb-1"><TrendChart series={selected.series} selectedFy={pt.fy} onSelect={setFyPick} color={colorFor(selected.industry)} /></div>
               {selected.series.length === 1 && <p className="mt-2 text-xs text-dim">Only one year at or above the disclosure threshold, so no trend is shown.</p>}
               {selected.series.length > 1 && <p className="mt-2 text-xs text-dim">A missing year usually means the customer fell below the ~10% disclosure threshold, not that the relationship ended.</p>}
+              {selected.nameInFiling && ["alias", "prefix"].some((k) => selected.resolution?.includes(k)) && <p className="mt-3 rounded-lg border border-line bg-surface/60 px-3 py-2 text-xs leading-relaxed text-muted">Named in the filing as “{selected.nameInFiling}” and matched to {mode === "dependents" ? company.name : selected.name} ({mode === "dependents" ? company.ticker : selected.ticker}).</p>}
               <div className="mt-4"><EvidenceQuote evidence={pt.evidence} pct={pt.pct} names={names} confirmed={pt.confirmed} /></div>
               {selected.notInNewest && <p className="mt-3 rounded-lg border border-warn/30 bg-warn/5 px-3 py-2 text-xs text-warn">The supplier’s newest filing has no row for this customer (it may be below the threshold or unreadable). Latest year shown: FY{selected.latestFy}.</p>}
               <div className="mt-4 flex flex-wrap gap-2"><SecButton href={selected.filingUrl} /><Link href={`/company/${selected.ticker}/`} className="btn">Explore {selected.ticker} →</Link></div>
@@ -101,9 +112,10 @@ export function Explorer({ company }: { company: Company }) {
               <td><div className="flex items-center gap-3"><span className="num w-12 text-right font-medium">{fmtPct(e.latestPct)}</span><div className="h-1.5 w-28 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full" style={{ width: `${Math.min(100, e.latestPct)}%`, background: colorFor(e.industry) }} /></div></div></td>
               <td className="num text-muted">{e.latestFy}</td>
               <td><Sparkline values={e.series.map((s) => s.pct)} color={colorFor(e.industry)} /></td>
-              <td><ConfidenceChip confirmed={e.confirmed} compact /></td>
+              <td><ConfidenceChip confirmed={e.confirmed} compact source={e.source} /></td>
             </tr>))}</tbody></table></div>
       </section>
+      <DocumentedSection name={company.name} asCustomer={company.documented?.asCustomer ?? []} asSupplier={company.documented?.asSupplier ?? []} />
       <p className="mt-4 text-xs leading-relaxed text-dim">Shows customers disclosed at roughly 10% of revenue or more, in 10-Ks filed June 2025 to November 2026. It is a partial map, not a complete list of {poss(company.name)} relationships. <Link href="/method/" className="text-brand hover:underline">Coverage and method</Link></p>
     </div>
   );

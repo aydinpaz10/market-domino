@@ -3,17 +3,23 @@ export type Edge = {
   ticker: string; name: string; legalName: string; industry: string | null;
   latestFy: number; latestPct: number; firstFy: number; firstPct: number; years: number;
   confirmed: boolean; filingUrl: string; notInNewest: boolean; series: Point[];
+  source?: "v1" | "v2" | "v2t"; nameInFiling?: string; resolution?: string;
 };
-export type Company = { ticker: string; name: string; legalName: string; industry: string | null; dependents: Edge[]; customers: Edge[] };
-export type CompanyIdx = { t: string; n: string; l: string; i: string | null; d: number; c: number; top: number };
+export type DocEdge = { ticker: string; name: string; legalName: string; cue: string; fy: number; evidence: string; filingUrl: string; nameInFiling: string };
+export type Doc = { supplier: string; supplierName: string; customer: string; customerName: string; nameInFiling: string; cue: string; fy: number; evidence: string; filingUrl: string };
+export type RoleStatus = "verified" | "documented" | "insufficient" | "none_found" | "not_researched" | "searched_none";
+export type Company = { ticker: string; name: string; legalName: string; industry: string | null; dependents: Edge[]; customers: Edge[];
+  documented?: { asCustomer: DocEdge[]; asSupplier: DocEdge[] }; status?: { asSupplier: RoleStatus; asCustomer: RoleStatus } };
+export type IndexCo = { t: string; n: string; l: string; i: string | null; d: number; c: number; dd: number; dc: number; top: number; st: "verified" | "documented" | "insufficient" | "none_found" | "not_researched"; ss: RoleStatus; cs: RoleStatus; p: 0 | 1; a: string[] };
+export type CompanyIdx = IndexCo;
 export type Pair = {
   supplier: string; supplierName: string; industry: string; customer: string; customerName: string;
   latestFy: number; latestPct: number; firstFy: number; firstPct: number; years: number;
-  confirmed: boolean; filingUrl: string; filingFy: number; notInNewest: boolean; trend: [number, number][];
+  confirmed: boolean; filingUrl: string; filingFy: number; notInNewest: boolean; trend: [number, number][]; source?: string;
 };
 export type Meta = {
   suppliers: number; customers: number; relationships: number; pairYears: number; filings: number; textConfirmed: number;
-  companies: number; candidateRows: number; candidateSuppliers: number; eventStudyLinks: number; medianPct: number; over25: number; notInNewest: number;
+  companies: number; candidateRows: number; candidateSuppliers: number; eventStudyLinks: number; medianPct: number; over25: number; notInNewest: number; documented: number; documentedSuppliers: number; documentedCustomers: number; indexCompanies: number; filingsSearched: number; v2Included: boolean; v2Pairs: number; statusCounts: Record<string, number>;
   fyRange: [number, number]; dataThrough: string; industries: string[];
 };
 export type Lead = {

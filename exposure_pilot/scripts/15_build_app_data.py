@@ -2,8 +2,11 @@
 import json, re, pandas as pd
 D = "exposure_pilot/data/"
 u = pd.read_csv(D + "relationships_unified.csv"); u = u[~u.dup_of_xbrl & u.tier.isin(["A_resolved_confirmed", "B_resolved_unconfirmed"]) & u.customer_ticker.notna()].copy()
-c = pd.read_csv(D + "candidates_all.csv", dtype={"cik": str}).drop_duplicates("adsh").set_index("adsh")
+c = pd.concat([pd.read_csv(D + f, dtype={"cik": str}) for f in ("candidates_all.csv", "candidates_expand1.csv")]).drop_duplicates("adsh").set_index("adsh")
 tick = json.load(open(D + "company_tickers.json")); fix = lambda t: re.sub(r"'S\b", "'s", str(t).title()); tname = {v["ticker"]: fix(v["title"]) for v in tick.values()}
+import sys; sys.path.insert(0, "exposure_pilot/scripts"); from fyfix import fy_label
+_v5 = pd.read_csv(D + "relationships_v5.csv", dtype={"cik": str}); _pe = _v5.drop_duplicates(["supplier", "customer_ticker", "fy_end"]).set_index(["supplier", "customer_ticker", "fy_end"]).period_end
+u["fy"] = [fy_label(_pe.get((a, b, int(f))), int(f)) for a, b, f in zip(u.supplier, u.customer_ticker, u.fy)]
 u["cik"] = u.adsh.map(c.cik); u["filing_fy"] = pd.to_numeric(u.adsh.map(c.period).astype(str).str[:4], errors="coerce"); u["sic"] = pd.to_numeric(u.adsh.map(c.sic), errors="coerce")
 u["filing_url"] = [f"https://www.sec.gov/Archives/edgar/data/{int(k)}/{a.replace('-', '')}/" for k, a in zip(u.cik, u.adsh)]
 def industry(s):
@@ -21,7 +24,9 @@ EXCLUDE = {("DUOL", "AAPL"): "app-store payment processor", ("DUOL", "GOOGL"): "
 n0 = len(u); u = u[[(s_, c_) not in EXCLUDE for s_, c_ in zip(u.supplier, u.customer_ticker)]].copy(); print("manual exclusions removed", n0 - len(u), "rows")
 u["evidence"] = u.evidence.fillna("").str.slice(0, 1000)
 u["supplier_name"] = u.supplier_name.map(fix)
-cols = ["supplier", "supplier_name", "sic", "industry", "customer_ticker", "customer", "fy", "percent", "tier", "evidence", "filing_url", "filing_fy"]
+u["name_in_filing"] = u.customer_name.astype(str).str.replace(r"\s+", " ", regex=True)
+u["resolution"] = "v1"
+cols = ["supplier", "supplier_name", "sic", "industry", "customer_ticker", "customer", "fy", "percent", "tier", "evidence", "filing_url", "filing_fy", "name_in_filing", "resolution"]
 u = u[cols].sort_values(["supplier", "customer_ticker", "fy"]).drop_duplicates(["supplier", "customer_ticker", "fy"], keep="last")
 u.to_csv("exposure_pilot/app_data/exposure_core.csv", index=False)
 print(len(u), "pair-years;", u.supplier.nunique(), "suppliers;", u.customer_ticker.nunique(), "customers;", len(u[["supplier", "customer_ticker"]].drop_duplicates()), "pairs"); print(u.industry.value_counts().head(8).to_dict())
@@ -39,3 +44,25 @@ a["evidence"] = a.evidence.fillna("").str.slice(0, 1000)
 a = a.sort_values("fy").drop_duplicates(["supplier", "entity_key", "fy"], keep="last")
 a[["supplier", "supplier_name", "customer_ticker", "customer", "fy", "percent", "tier", "method", "measured_precision", "evidence", "filing_url", "filing_fy"]].to_csv("exposure_pilot/app_data/exposure_candidates.csv", index=False)
 print("candidates:", len(a), "pair-years;", a.supplier.nunique(), "suppliers;", len(a[["supplier", "entity_key"]].drop_duplicates()), "pairs;", a.tier.value_counts().to_dict())
+
+# ---- v2: NEW verified-quality pairs from resolver v2 (kept in their own file; the exporter includes them only if the validation gate passed) ----
+n2 = pd.read_csv(D + "v2_new_verified_candidates.csv", dtype={"cik": str}); n2["fy"] = n2.fy_end.astype(int)
+n2["cik"] = n2.adsh.map(c.cik); n2["filing_fy"] = pd.to_numeric(n2.adsh.map(c.period).astype(str).str[:4], errors="coerce")
+n2["filing_url"] = [f"https://www.sec.gov/Archives/edgar/data/{int(k)}/{x.replace('-', '')}/" for k, x in zip(n2.cik, n2.adsh)]
+n2["sic"] = pd.to_numeric(n2.adsh.map(c.sic), errors="coerce"); n2["industry"] = [("Software & IT" if 7370 <= x <= 7379 else industry(x)) if not pd.isna(x) else "Unknown" for x in n2.sic]
+n2["customer"] = n2.customer_ticker.map(tname).fillna(n2.customer_name); n2["supplier_name"] = n2.supplier_name.map(fix); n2["evidence"] = n2.evidence.fillna("").str.slice(0, 1000)
+n2["name_in_filing"] = n2.customer_name.astype(str).str.replace(r"\s+", " ", regex=True); n2["resolution"] = n2.match.fillna("")
+n2["tier"] = n2.tier; n2 = n2.rename(columns={"percent": "percent"})
+n2 = n2[cols].sort_values(["supplier", "customer_ticker", "fy"]).drop_duplicates(["supplier", "customer_ticker", "fy"], keep="last")
+n2.to_csv("exposure_pilot/app_data/exposure_v2_new.csv", index=False); print("v2 new verified-quality:", len(n2), "pair-years;", len(n2[["supplier", "customer_ticker"]].drop_duplicates()), "pairs")
+
+# ---- v2 text-derived percentages (prose, resolver v2): promoted after the holdout gate; kept in their own file and labeled "read from text" ----
+t2 = pd.read_csv(D + "v2_text_verified.csv", dtype={"cik": str}); core_p = set(zip(u.supplier, u.customer_ticker)) | set(zip(n2.supplier, n2.customer_ticker))
+t2 = t2[[(a, b) not in core_p for a, b in zip(t2.supplier, t2.customer_ticker)]].copy()
+t2["filing_url"] = [f"https://www.sec.gov/Archives/edgar/data/{int(k)}/{x.replace('-', '')}/" for k, x in zip(t2.cik, t2.adsh)]
+t2["filing_fy"] = pd.to_numeric(t2.adsh.map(c.period).astype(str).str[:4], errors="coerce"); t2["sic"] = pd.to_numeric(t2.adsh.map(c.sic), errors="coerce")
+t2["industry"] = [("Software & IT" if 7370 <= x <= 7379 else industry(x)) if not pd.isna(x) else "Unknown" for x in t2.sic]
+t2["customer"] = t2.customer_ticker.map(tname).fillna(t2.customer_name); t2["supplier_name"] = t2.supplier_name.map(fix); t2["evidence"] = t2.evidence.fillna("").str.slice(0, 1000)
+t2["name_in_filing"] = t2.customer_name.astype(str); t2["tier"] = "A_resolved_confirmed"; t2["resolution"] = "text_" + t2.resolution.astype(str)
+t2 = t2.rename(columns={"percent": "percent"})[cols].sort_values(["supplier", "customer_ticker", "fy"]).drop_duplicates(["supplier", "customer_ticker", "fy"], keep="last")
+t2.to_csv("exposure_pilot/app_data/exposure_v2_text.csv", index=False); print("v2 text-derived verified:", len(t2), "pair-years;", len(t2[["supplier", "customer_ticker"]].drop_duplicates()), "pairs")

@@ -4,9 +4,10 @@ export const fy = (y: number) => `FY${y}`;
 
 /** Wrap occurrences of the percentage (and optional name tokens) in the filing excerpt so the supporting text stands out. */
 export function highlightParts(text: string, percent: number, names: string[] = []): { t: string; hit: boolean }[] {
-  const forms = new Set<string>([percent.toFixed(1), percent.toFixed(1).replace(/\.0$/, ""), String(Math.round(percent))]);
+  const forms = new Set<string>(percent >= 0 ? [percent.toFixed(1), percent.toFixed(1).replace(/\.0$/, ""), String(Math.round(percent))] : []);
   const pctRx = [...forms].map((f) => `(?<![\\d.])${f.replace(".", "\\.")}(?:\\.0+)?\\s?(?:%|percent)`);
   const nameRx = names.filter((n) => n.length >= 4).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!pctRx.length && !nameRx.length) return [{ t: text, hit: false }];
   const rx = new RegExp([...pctRx, ...nameRx].join("|"), "gi");
   const out: { t: string; hit: boolean }[] = []; let last = 0; let m: RegExpExecArray | null;
   while ((m = rx.exec(text))) { if (m.index > last) out.push({ t: text.slice(last, m.index), hit: false }); out.push({ t: m[0], hit: true }); last = m.index + m[0].length; if (m[0].length === 0) rx.lastIndex++; }

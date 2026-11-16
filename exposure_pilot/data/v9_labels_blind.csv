@@ -1,0 +1,89 @@
+id,verdict,issue,ticker_ok,note
+901,correct,,yes,Evidence supports named customer
+902,correct,,yes,Evidence supports named customer
+903,incorrect,wrong_entity,no,"Road-industry context; FRO is a shipping company, likely different Frontline"
+904,correct,,yes,Evidence supports named customer
+905,correct,,yes,Evidence supports named customer
+906,correct,,yes,Evidence supports named customer
+907,correct,,yes,Evidence supports named customer
+908,correct,,yes,Evidence supports named customer
+909,correct,,yes,Evidence supports named customer
+910,correct,,yes,Evidence supports named customer
+911,correct,,yes,Evidence supports named customer
+912,correct,,yes,Evidence supports named customer and percent
+913,incorrect,other,yes,"Amazon is a fulfillment platform, not a customer"
+914,correct,,yes,Evidence supports named customer and percent
+915,correct,,yes,Evidence supports named customer
+916,correct,,yes,Evidence supports named customer
+917,incorrect,wrong_basis,yes,"100% is tax expense change, not revenue share"
+918,correct,,yes,Evidence supports named customer and percent
+919,correct,,yes,Evidence supports named customer and percent
+920,correct,,yes,Evidence supports named customer
+921,correct,,yes,Evidence supports named customer
+922,correct,,yes,Evidence supports named customer and percent
+923,correct,,yes,Evidence supports named customer
+924,correct,,yes,Evidence supports named customer and percent
+925,correct,,yes,Evidence supports named customer and percent
+926,correct,,yes,Evidence supports named customer and percent
+927,correct,,yes,Evidence supports named customer
+928,correct,,yes,Evidence supports named customer
+929,incorrect,wrong_entity,no,"Florida state insurer, ticker CIA wrong"
+930,correct,,yes,Evidence supports named customer
+931,correct,,yes,Evidence supports named customer and percent
+932,correct,,yes,Evidence supports named customer
+933,correct,,yes,Evidence supports named customer
+934,correct,,yes,Evidence supports named customer and percent
+935,correct,,yes,Evidence supports named customer
+936,correct,,yes,Evidence supports named customer
+937,correct,,yes,Evidence supports named customer
+938,unverified,,yes,Evidence gives 7% and 45% for same year; contradictory
+939,correct,,yes,Evidence supports named customer
+940,correct,,yes,Evidence supports named customer
+941,correct,,yes,Evidence supports named customer and percent
+942,incorrect,wrong_entity,yes,"Refers to WhiteFiber customers, not Bit Digital"
+943,correct,,yes,Evidence supports named customer
+944,unverified,,yes,Evidence empty
+945,incorrect,category_not_customer,yes,Card brand offered to bank customers; not a customer
+946,correct,,yes,Evidence supports named customer and percent
+947,correct,,yes,Evidence supports named customer
+948,correct,,yes,Evidence supports named customer and percent
+949,correct,,yes,Evidence supports named customer
+950,correct,,yes,Evidence supports named customer and percent
+951,correct,,yes,Evidence supports named customer
+952,correct,,yes,Evidence supports named customer
+953,correct,,yes,Evidence supports named customer
+954,correct,,yes,Evidence supports named customer
+955,correct,,yes,Evidence supports named customer
+956,correct,,yes,Evidence supports named customer and percent
+957,correct,,yes,Evidence supports named customer and percent
+958,correct,,yes,Evidence supports named customer and percent
+959,unverified,,yes,Evidence empty
+960,correct,,yes,Evidence supports named customer
+961,correct,,yes,Evidence supports named customer
+962,correct,,yes,Evidence supports named customer and percent
+963,correct,,yes,Evidence supports named customer
+964,unverified,,yes,Evidence empty
+965,correct,,yes,Evidence supports named customer
+966,correct,,yes,Evidence supports named customer and percent
+967,incorrect,other,yes,Walmart is marketplace where products are sold
+968,correct,,yes,Evidence supports named customer and percent
+969,correct,,yes,Evidence supports named customer and percent
+970,correct,,yes,Evidence supports named customer and percent
+971,unverified,,yes,Evidence empty
+972,correct,,yes,Evidence supports named customer and percent
+973,correct,,yes,Evidence supports named customer and percent
+974,correct,,yes,Evidence supports named customer
+975,correct,,yes,Evidence supports named customer and percent
+976,correct,,yes,Evidence supports named customer and percent
+977,correct,,yes,Evidence supports named customer
+978,correct,,yes,Evidence supports named customer
+979,correct,,yes,Evidence supports named customer and percent
+980,correct,,yes,Evidence supports named customer and percent
+981,correct,,yes,Evidence supports named customer
+982,correct,,yes,Evidence supports named customer
+983,correct,,yes,Evidence supports named customer and percent
+984,correct,,yes,Evidence supports named customer
+985,correct,,yes,Evidence supports named customer and percent
+986,correct,,yes,Evidence supports named customer
+987,correct,,yes,Evidence supports named customer and percent
+988,correct,,yes,Evidence supports named customer and percent

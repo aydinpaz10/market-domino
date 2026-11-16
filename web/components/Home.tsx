@@ -50,7 +50,7 @@ export function Home({ meta, companies, preview, featured, example }: { meta: Me
         <div className="card grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
           {metrics.map((m) => (<div key={m.l} className="px-6 py-6"><div className="text-4xl font-semibold tracking-tight"><AnimatedNumber value={m.v} /></div><div className="mt-1 text-sm text-muted">{m.l}</div></div>))}
         </div>
-        <p className="mt-3 text-xs text-dim">Verified set only: {meta.textConfirmed} of {meta.relationships} relationships are also confirmed in the filing text. Lower-confidence leads are kept <Link className="text-brand hover:underline" href="/leads/">separately</Link>.</p>
+        <p className="mt-3 text-xs leading-relaxed text-dim">Verified set only: {meta.textConfirmed} of {meta.relationships} relationships are also confirmed in the filing text. Kept separately: <Link className="text-brand hover:underline" href="/documented/">{meta.documented} documented links</Link> (named customers, no percentage) and <Link className="text-brand hover:underline" href="/leads/">{meta.candidateRows} unverified leads</Link>. Search covers {meta.indexCompanies.toLocaleString()} listed companies, and every search ends in an answer: relationships, or an honest status.</p>
       </section>
 
       <section className="container-x mt-24">
@@ -97,7 +97,7 @@ export function Home({ meta, companies, preview, featured, example }: { meta: Me
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[["Only large customers appear", "Companies disclose customers above roughly 10% of revenue, and many are anonymized. A missing customer is not zero exposure."],
               ["Coverage is partial", `${meta.suppliers} suppliers are in the verified set. We searched thousands of filings, but a company not listed here may simply not be covered.`],
-              ["Verified is separate from leads", "Relationships we could check are kept apart from extractions we only partly trust. Leads never feed the charts or tools."]].map(([t, d]) => (
+              ["Three kinds of evidence, kept apart", "Verified percentages feed the charts and tools. Documented links name a customer without a number. Leads are extractions we only partly trust. They never mix."]].map(([t, d]) => (
               <div key={t}><div className="font-medium">{t}</div><p className="mt-2 text-sm leading-relaxed text-muted">{d}</p></div>))}
           </div>
           <Link href="/method/" className="btn mt-8">Read the coverage and method →</Link>

@@ -1,17 +1,17 @@
 {
- "suppliers": 141,
- "customers": 105,
- "relationships": 222,
- "pairYears": 534,
- "filings": 141,
- "textConfirmed": 169,
- "companies": 238,
- "candidateRows": 356,
- "candidateSuppliers": 154,
+ "suppliers": 206,
+ "customers": 132,
+ "relationships": 324,
+ "pairYears": 682,
+ "filings": 206,
+ "textConfirmed": 271,
+ "companies": 410,
+ "candidateRows": 294,
+ "candidateSuppliers": 107,
  "eventStudyLinks": 101,
  "medianPct": 17.0,
- "notInNewest": 28,
- "over25": 57,
+ "notInNewest": 46,
+ "over25": 86,
  "fyRange": [
   2023,
   2026
@@ -37,5 +37,34 @@
   "Transportation",
   "Utilities",
   "Wholesale"
- ]
+ ],
+ "documented": 106,
+ "documentedSuppliers": 45,
+ "documentedCustomers": 87,
+ "indexCompanies": 7291,
+ "statusCounts": {
+  "not_researched": 4127,
+  "none_found": 1786,
+  "insufficient": 968,
+  "verified": 324,
+  "documented": 86
+ },
+ "filingsSearched": 3786,
+ "v2Included": true,
+ "v2Pairs": 34,
+ "gate": {
+  "include_v2_verified": true,
+  "include_documented": true,
+  "include_v2_leads": true,
+  "rule": "A tier (text-confirmed) new verified pairs need >=90% reviewed precision; documented >=85%; both reviewed by two independent reviewers on fresh samples; unaudited rows excluded.",
+  "leads_precision_label": "about 90% (reviewed)",
+  "evidence": {
+   "v2_verified": "29 of 34 correct before fixes, 3 of the 5 errors were a fiscal-year label bug since fixed; fresh sample after fixes 7 of 8; pooled 38 of 40 after deterministic fixes (in-sample for the fixes)",
+   "documented": "fresh sample after hardening: 44 of 50 correct (88%, 95% CI 76-94%); first sample 47 of 58 (81%)",
+   "leads": "fresh 24 of 24; earlier 26 of 30",
+   "v2_text": "prose-read percentages (resolver v2): fresh sample 24 of 24 correct; earlier sample 26 of 30; pooled 50 of 54 (93%) before the vendor-context guard"
+  },
+  "human_audit": "pending",
+  "include_v2_text": true
+ }
 }
