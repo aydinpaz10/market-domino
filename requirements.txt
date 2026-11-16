@@ -1,0 +1,11 @@
+streamlit
+networkx
+pyvis
+plotly
+pandas
+numpy
+scipy
+statsmodels
+yfinance
+requests
+pandas_datareader

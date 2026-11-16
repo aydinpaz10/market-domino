@@ -1,0 +1,30 @@
+=== PRIMARY (pre-specified): supplier shock -> customer CAR[1,5], FF3, clustered by date ===
+n=1746 events, 89 pairs, 93 firms, 626 dates
+slope per +1 sd supplier shock = -1.2 bp of customer CAR[1,5]; t=-0.59; p=0.557; 95% bootstrap CI [-5.2, +3.0] bp
+
+=== SECONDARY FAMILY (8 tests, Holm-corrected) ===
+mode window    n  slope_bp       t      p  p_holm
+ s2c     d0 1991    3.5997  3.3948 0.0007  0.0048
+ s2c     d1 1940    1.4358  1.4971 0.1344  0.6718
+ s2c   d1_5 1746   -1.2261 -0.5880 0.5565  1.0000
+ s2c  d1_10 1488   -2.8333 -0.8154 0.4149  1.0000
+ c2s     d0 1777    8.6250  3.8471 0.0001  0.0010
+ c2s     d1 1730   -3.7479 -2.0510 0.0403  0.2416
+ c2s   d1_5 1475   -4.1186 -1.0325 0.3018  1.0000
+ c2s  d1_10 1296   -3.9674 -0.7435 0.4572  1.0000
+
+=== EXPLORATORY (not corrected; do not over-read) ===
+FF3 baseline                                  n=1746 slope=   -1.2bp t=-0.59 p=0.557
+FF3+SMH                                       n=1746 slope=   -1.3bp t=-0.65 p=0.518
+no contamination exclusion                    n=2033 slope=   +0.9bp t=+0.40 p=0.690
+winsorized shocks 1/99                        n=1746 slope=   -1.1bp t=-0.52 p=0.600
+raw (unstandardized) shock                    n=1746 slope=  -73.7bp-per-unit t=-0.89 p=0.375
+semis (both firms)                            n= 121 slope=   -0.4bp t=-0.02 p=0.984
+non-semis (neither firm)                      n=1503 slope=   -1.5bp t=-0.72 p=0.471
+|shock_z| > 1.5                               n=1078 slope=   -0.8bp t=-0.39 p=0.696
+positive shocks only                          n= 887 slope=   +1.9bp t=+0.44 p=0.660
+negative shocks only                          n= 859 slope=   -1.5bp t=-0.32 p=0.751
+
+=== PLACEBOS (primary spec) ===
+random_reactor : placebo slope mean=-0.2bp sd=2.9bp | observed=-1.2bp | two-sided empirical p=0.724
+random_day     : placebo slope mean=-2.3bp sd=8.7bp | observed=-1.2bp | two-sided empirical p=0.916
