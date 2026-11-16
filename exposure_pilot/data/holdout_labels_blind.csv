@@ -1,0 +1,61 @@
+id,verdict,issue,note
+101,correct,,Named customer and percent confirmed in filing text
+102,correct,,Named customer and percent confirmed in filing text
+103,correct,,Named customer and percent confirmed in filing text
+104,correct,,Named customer and percent confirmed in filing text
+105,correct,,Named customer and percent confirmed in filing text
+106,correct,,Named customer and percent confirmed in filing text
+107,correct,,Named customer and percent confirmed in filing text
+108,correct,,Named customer and percent confirmed in filing text
+109,incorrect,category_not_customer,Lease Agreements is not a customer; no matching percent
+110,correct,,Named customer and percent confirmed in filing text
+111,correct,,Named customer and percent confirmed in filing text
+112,correct,,Named customer and percent confirmed in filing text
+113,correct,,Named customer and percent confirmed in filing text
+114,correct,,Named customer and percent confirmed in filing text
+115,correct,,Named customer and percent confirmed in filing text
+116,correct,,Named customer and percent confirmed in filing text
+117,correct,,Named customer and percent confirmed in filing text
+118,correct,,Named customer and percent confirmed in filing text
+119,incorrect,category_not_customer,Manufacturing Light is a customer end-market share
+120,correct,,Named customer and percent confirmed in filing text
+121,incorrect,anonymous_label,"Unnamed large defense contractor; 29% is segment share, total is 27%"
+122,correct,,Named customer and percent confirmed in filing text
+123,correct,,Named customer and percent confirmed in filing text
+124,correct,,Named customer and percent confirmed in filing text
+125,correct,,Named customer and percent confirmed in filing text
+126,correct,,Named customer and percent confirmed in filing text
+127,correct,,Named customer and percent confirmed in filing text
+128,correct,,Named customer and percent confirmed in filing text
+129,correct,,Named customer and percent confirmed in filing text
+130,correct,,Named customer and percent confirmed in filing text
+131,correct,,Named customer and percent confirmed in filing text
+132,correct,,Named customer and percent confirmed in filing text
+133,correct,,Named customer and percent confirmed in filing text
+134,correct,,Named customer and percent confirmed in filing text
+135,correct,,Named customer and percent confirmed in filing text
+136,correct,,Named customer and percent confirmed in filing text
+137,correct,,Named customer and percent confirmed in filing text
+138,correct,,Named customer and percent confirmed in filing text
+139,correct,,Named customer and percent confirmed in filing text
+140,correct,,Named customer and percent confirmed in filing text
+141,correct,,Named customer and percent confirmed in filing text
+142,ambiguous,xbrl_only_name,Text shows Customer A 20%; TSMC name only in XBRL
+143,ambiguous,xbrl_only_name,"HP 12% found only in XBRL members, not readable text"
+144,correct,,Named customer and percent confirmed in filing text
+145,correct,,Named customer and percent confirmed in filing text
+146,incorrect,category_not_customer,Veteran benefits is a funding category; no 1% customer text found
+147,incorrect,anonymous_label,One unnamed lender
+148,incorrect,wrong_percent,Negative sign; filing says 20% positive
+149,correct,,Named customer and percent confirmed in filing text
+150,correct,,Named customer and percent confirmed in filing text
+151,incorrect,anonymous_label,Customer A anonymized
+152,correct,,Named customer and percent confirmed in filing text
+153,correct,,Named customer and percent confirmed in filing text
+154,correct,,Named customer and percent confirmed in filing text
+155,correct,,Named customer and percent confirmed in filing text
+156,correct,,Named customer and percent confirmed in filing text
+157,incorrect,category_not_customer,"GPO members group of customers, share of healthcare revenue"
+158,correct,,Named customer and percent confirmed in filing text
+159,correct,,Named customer and percent confirmed in filing text
+160,incorrect,category_not_customer,"Top ten directories, not a customer"

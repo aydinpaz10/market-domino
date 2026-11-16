@@ -1,0 +1,310 @@
+{
+ "coverage": {
+  "filings_processed": 1335,
+  "suppliers_AB": 213,
+  "customers_AB": 280,
+  "pairs_AB": 391,
+  "pair_years_AB_latest_filing": 921,
+  "pairs_A": 342,
+  "customers_resolved_to_ticker": 200,
+  "distinct_resolved_tickers": 95,
+  "pct_pairs_resolved": 51.2,
+  "median_pct_of_revenue": 16.5,
+  "pairs_over_25pct": 111,
+  "pairs_over_50pct": 32
+ },
+ "customers_with_ge3_dependents": 16,
+ "customers_with_ge5_dependents": 6,
+ "top_customers": [
+  {
+   "entity_key": "WMT",
+   "n_dependents": 22,
+   "label": "Walmart"
+  },
+  {
+   "entity_key": "MCK",
+   "n_dependents": 12,
+   "label": "Mc Kesson Inc."
+  },
+  {
+   "entity_key": "AMZN",
+   "n_dependents": 12,
+   "label": "Amazon.com Inc."
+  },
+  {
+   "entity_key": "CAH",
+   "n_dependents": 12,
+   "label": "Cardinal Health Inc."
+  },
+  {
+   "entity_key": "COR",
+   "n_dependents": 8,
+   "label": "Cencora Inc."
+  },
+  {
+   "entity_key": "HD",
+   "n_dependents": 7,
+   "label": "Home Depot"
+  },
+  {
+   "entity_key": "GM",
+   "n_dependents": 4,
+   "label": "General Motors Company"
+  },
+  {
+   "entity_key": "VZ",
+   "n_dependents": 4,
+   "label": "Verizon Communications Inc"
+  },
+  {
+   "entity_key": "LOW",
+   "n_dependents": 4,
+   "label": "Lowes"
+  },
+  {
+   "entity_key": "PCAR",
+   "n_dependents": 4,
+   "label": "PACCAR"
+  },
+  {
+   "entity_key": "RTX",
+   "n_dependents": 3,
+   "label": "Rtx Corporation"
+  },
+  {
+   "entity_key": "F",
+   "n_dependents": 3,
+   "label": "Ford Motor Company"
+  },
+  {
+   "entity_key": "CMCSA",
+   "n_dependents": 3,
+   "label": "Comcast Corporation"
+  },
+  {
+   "entity_key": "AAPL",
+   "n_dependents": 3,
+   "label": "Apple"
+  },
+  {
+   "entity_key": "name:unitedhealthcare",
+   "n_dependents": 3,
+   "label": "United Health Care"
+  },
+  {
+   "entity_key": "NOC",
+   "n_dependents": 3,
+   "label": "Northrop Grumman"
+  },
+  {
+   "entity_key": "GILD",
+   "n_dependents": 2,
+   "label": "Gilead"
+  },
+  {
+   "entity_key": "HUM",
+   "n_dependents": 2,
+   "label": "Humana"
+  },
+  {
+   "entity_key": "PSX",
+   "n_dependents": 2,
+   "label": "Phillips66 Company"
+  },
+  {
+   "entity_key": "LMT",
+   "n_dependents": 2,
+   "label": "Lockheed Martin Corporation"
+  }
+ ],
+ "sic2_top": {
+  "28.0": 86,
+  "36.0": 55,
+  "37.0": 36,
+  "13.0": 30,
+  "73.0": 20,
+  "38.0": 19,
+  "67.0": 19,
+  "20.0": 15,
+  "34.0": 10,
+  "35.0": 10,
+  "64.0": 9,
+  "62.0": 7
+ },
+ "panel": {
+  "pairs": 391,
+  "years_observed_dist": {
+   "1": 47,
+   "2": 38,
+   "3": 44,
+   "4": 48,
+   "5": 39,
+   "6": 54,
+   "7": 119,
+   "8": 2
+  },
+  "share_ge2_years": 88.0,
+  "share_ge3_years": 78.3,
+  "share_ge5_years": 54.7,
+  "share_ge3_consecutive": 76.7,
+  "share_ge5_consecutive": 51.7,
+  "share_with_internal_gap": 7.8,
+  "share_seen_in_ge2_filings": 82.6,
+  "fy_min": 2019,
+  "fy_max": 2026,
+  "suppliers_with_history_filings": 205
+ },
+ "consistency": {
+  "pair_years_in_2plus_filings": 1111,
+  "identical": 1020,
+  "within_0_5pp": 1036,
+  "differ_over_1pp": 62,
+  "mean_abs_diff_pp": 0.681,
+  "max_diff_pp": 67.0
+ },
+ "consistency_examples": [
+  {
+   "supplier": "RJET",
+   "entity_key": "UAL",
+   "fy": 2024,
+   "min": 30.0,
+   "max": 97.0,
+   "count": 2,
+   "diff": 67.0
+  },
+  {
+   "supplier": "APEI",
+   "entity_key": "name:titleivprograms",
+   "fy": 2025,
+   "min": 17.0,
+   "max": 84.0,
+   "count": 6,
+   "diff": 67.0
+  },
+  {
+   "supplier": "APEI",
+   "entity_key": "name:titleivprograms",
+   "fy": 2024,
+   "min": 17.0,
+   "max": 82.0,
+   "count": 9,
+   "diff": 65.0
+  },
+  {
+   "supplier": "APEI",
+   "entity_key": "name:titleivprograms",
+   "fy": 2023,
+   "min": 18.0,
+   "max": 80.0,
+   "count": 9,
+   "diff": 62.0
+  },
+  {
+   "supplier": "APEI",
+   "entity_key": "name:titleivprograms",
+   "fy": 2021,
+   "min": 21.0,
+   "max": 82.0,
+   "count": 6,
+   "diff": 61.0
+  },
+  {
+   "supplier": "APEI",
+   "entity_key": "name:titleivprograms",
+   "fy": 2022,
+   "min": 20.0,
+   "max": 81.0,
+   "count": 9,
+   "diff": 61.0
+  },
+  {
+   "supplier": "CENX",
+   "entity_key": "GLCNF",
+   "fy": 2025,
+   "min": 10.0,
+   "max": 59.1,
+   "count": 3,
+   "diff": 49.1
+  },
+  {
+   "supplier": "APEI",
+   "entity_key": "name:veteraneducationbenefits",
+   "fy": 2025,
+   "min": 1.0,
+   "max": 24.0,
+   "count": 6,
+   "diff": 23.0
+  }
+ ],
+ "drift": {
+  "chains_with_multiple_label_variants": 21,
+  "share": 5.4,
+  "prior_only_customers": 144,
+  "probable_same_entity_missed_by_exact_key": 3,
+  "examples": [
+   [
+    "CGEH",
+    "name:calmicroturbine",
+    "name:calmicroturbinellc",
+    0.91
+   ],
+   [
+    "CVR",
+    "name:tigroupautomotivesystems",
+    "name:tigroupautomotivesystemsllc",
+    0.94
+   ],
+   [
+    "FANG",
+    "name:shelltradinguscompany",
+    "name:shelltradingusacompany",
+    0.98
+   ]
+  ]
+ },
+ "yoy": {
+  "n": 1395,
+  "median_abs_change_pp": 2.0,
+  "share_over_10pp": 8.5
+ },
+ "funnel": {
+  "candidate_filings": 2746,
+  "parsed_ok": 2746,
+  "zero_contexts": 31,
+  "any_customer_fact": 1307,
+  "any_named_customer_fact": 388,
+  "any_supplier_concentration_fact": 143,
+  "filings_with_tier_AB": 213,
+  "suppliers_AB_latest": 213,
+  "named_yield_by_n_queries": {
+   "1": {
+    "mean": 0.109,
+    "count": 1289
+   },
+   "2": {
+    "mean": 0.17,
+    "count": 805
+   },
+   "3": {
+    "mean": 0.178,
+    "count": 432
+   },
+   "4": {
+    "mean": 0.151,
+    "count": 172
+   },
+   "5": {
+    "mean": 0.15,
+    "count": 40
+   },
+   "6": {
+    "mean": 0.333,
+    "count": 6
+   },
+   "7": {
+    "mean": 0.0,
+    "count": 2
+   }
+  }
+ }
+}

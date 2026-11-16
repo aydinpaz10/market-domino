@@ -1,0 +1,101 @@
+id,verdict,issue,note
+1,correct,,Named customer; percent and base match filing text.
+2,correct,,Named customer; percent and base match filing text.
+3,correct,,Named customer; percent and base match filing text.
+4,correct,,Named customer; percent and base match filing text.
+5,incorrect,anonymous_label,"Anonymized dealer label, not a named customer."
+6,ambiguous,aggregate_multi_entity,Ferguson and Core & Main merged; 25.8% is the aggregate.
+7,correct,,Named customer; percent and base match filing text.
+8,incorrect,anonymous_label,"Anonymized dealer label, not a named customer."
+9,ambiguous,customer_group_with_subcontractors,"Boeing and its subcontractors, 13% of net sales."
+10,correct,,Named customer; percent and base match filing text.
+11,correct,,Named customer; percent and base match filing text.
+12,ambiguous,managed_fund_not_customer,"Fund managed by company; fund-level share, not a customer company."
+13,incorrect,segment_share_as_total,"9.8% is of Sun and Skin Care segment sales, not total."
+14,incorrect,anonymous_label,Unnamed second-largest US retailer.
+15,correct,,Named customer; percent and base match filing text.
+16,incorrect,anonymous_label,"Customers A, B and C merged; anonymous aggregate 100%."
+17,correct,,Named customer; percent and base match filing text.
+18,correct,,Named customer; percent and base match filing text.
+19,correct,,Named customer; percent and base match filing text.
+20,correct,,Named customer; percent and base match filing text.
+21,incorrect,category_not_customer,"Category of larger businesses, not a named customer."
+22,incorrect,anonymous_label,Anonymous developer label.
+23,incorrect,anonymous_label,"Second largest purchaser, unnamed."
+24,correct,,Named customer; percent and base match filing text.
+25,correct,,Named customer; percent and base match filing text.
+26,correct,,Named customer; percent and base match filing text.
+27,correct,,Named customer; percent and base match filing text.
+28,ambiguous,xbrl_only_name,Text says one Plasma customer 13%; CSL named only in XBRL.
+29,incorrect,anonymous_label,Clients A and B anonymized and merged; 63.6% aggregate.
+30,correct,,Named customer; percent and base match filing text.
+31,incorrect,category_not_customer,"Generics is a market group, not a customer."
+32,correct,,Named customer; percent and base match filing text.
+33,correct,,Named customer; percent and base match filing text.
+34,correct,,Named customer; percent and base match filing text.
+35,correct,,Named customer; percent and base match filing text.
+36,correct,,Named customer; percent and base match filing text.
+37,correct,,Named customer; percent and base match filing text.
+38,correct,,Named customer; percent and base match filing text.
+39,correct,,Named customer; percent and base match filing text.
+40,correct,,Named customer; percent and base match filing text.
+41,incorrect,anonymous_label,Insurance Company Two anonymized; 2% unsupported.
+42,correct,,Named customer; percent and base match filing text.
+43,ambiguous,xbrl_only_name,Pastoria named only in XBRL; no text percent found.
+44,incorrect,segment_not_customer,"Jack's Flight Club is Travelzoo's own segment, 6% of revenues."
+45,correct,,Named customer; percent and base match filing text.
+46,incorrect,garbage_member,Zero Customers is a garbage label.
+47,incorrect,anonymous_label,Unnamed holding company; base is gross billings.
+48,correct,,Named customer; percent and base match filing text.
+49,correct,,Named customer; percent and base match filing text.
+50,incorrect,anonymous_label,Two unnamed holding companies; billings base.
+51,correct,,Named customer; percent and base match filing text.
+52,incorrect,anonymous_label,Customer C anonymized in filing; 13% was FY2023.
+53,ambiguous,xbrl_only_name,Dell appears only in XBRL; percent not in text.
+54,correct,,Named customer; percent and base match filing text.
+55,correct,,Named customer; percent and base match filing text.
+56,correct,,Named customer; percent and base match filing text.
+57,correct,,Named customer; percent and base match filing text.
+58,correct,,Named customer; percent and base match filing text.
+59,correct,,Named customer; percent and base match filing text.
+60,ambiguous,xbrl_only_name,Samsung Semiconductor only in XBRL; text names Samsung Electronics only generally.
+61,ambiguous,customer_group_subtier_suppliers,39.3% is sales to subtier suppliers of GE Aerospace.
+62,ambiguous,xbrl_only_name,Text uses anonymous Customer A/B distributors; Tech Data only in XBRL.
+63,ambiguous,xbrl_only_name,Lenovo appears only in XBRL; percent not in text.
+64,correct,,Named customer; percent and base match filing text.
+65,correct,,Named customer; percent and base match filing text.
+66,correct,,Named customer; percent and base match filing text.
+67,correct,,Named customer; percent and base match filing text.
+68,incorrect,geography,"U.S. Market is a geography, not a customer."
+69,correct,,Named customer; percent and base match filing text.
+70,correct,,Named customer; percent and base match filing text.
+71,correct,,Named customer; percent and base match filing text.
+72,correct,,Named customer; percent and base match filing text.
+73,correct,,Named customer; percent and base match filing text.
+74,incorrect,anonymous_label,"Anonymized dealer label, not a named customer."
+75,correct,,Named customer; percent and base match filing text.
+76,correct,,Named customer; percent and base match filing text.
+77,correct,,Named customer; percent and base match filing text.
+78,incorrect,category_not_customer,Service Providers is a customer category.
+79,correct,,Named customer; percent and base match filing text.
+80,incorrect,anonymous_label,Purchaser C anonymized.
+81,correct,,Named customer; percent and base match filing text.
+82,incorrect,wrong_base_and_period,"ZF 13% is net sales in FY2024, not receivables FY2026."
+83,correct,,Named customer; percent and base match filing text.
+84,correct,,Named customer; percent and base match filing text.
+85,correct,,Named customer; percent and base match filing text.
+86,incorrect,anonymous_label,Two unnamed third-party aggregators merged; 94% of receivables.
+87,correct,,Named customer; percent and base match filing text.
+88,correct,,Named customer; percent and base match filing text.
+89,correct,,Named customer; percent and base match filing text.
+90,correct,,Named customer; percent and base match filing text.
+91,incorrect,anonymous_label,Unnamed home improvement retailer; Residential segment.
+92,unverified,,EFS is named but no percent found in text.
+93,incorrect,garbage_member,"Consolidated Total, not a customer; benchmark is assets."
+94,unverified,,Woodway is largest customer but 18% not found.
+95,incorrect,supplier_not_customer,"Vendor purchase concentration, accounts payable."
+96,correct,,Named customer; percent and base match filing text.
+97,ambiguous,managed_fund_not_customer,Customers related to USCI Fund; fund managed by company.
+98,incorrect,wrong_base_anonymous,"Anonymous merchant; 22% is of gross profit, not revenue."
+99,incorrect,segment_name,Railroad is a segment; unnamed customer.
+100,incorrect,supplier_not_customer,"Third party vendors; materials purchases, not customers."

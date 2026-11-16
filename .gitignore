@@ -7,3 +7,12 @@ data/raw/
 data/hist/
 data/fts/
 data/*_log.txt
+
+# exposure pilot: downloaded filings (re-downloaded by scripts)
+exposure_pilot/data/raw/
+exposure_pilot/data/*.log
+exposure_pilot/data/extract_*.jsonl
+exposure_pilot/data/relationships_all_raw.csv
+exposure_pilot/data/relationships_latest.csv
+exposure_pilot/data/company_tickers.json
+exposure_pilot/data/*_old.*

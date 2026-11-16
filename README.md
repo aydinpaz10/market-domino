@@ -5,7 +5,12 @@ An interactive supply-chain intelligence project. It maps **named supplier→cus
 
 > Research project, not investment advice. The headline result is a **null**: no detectable delayed spillover.
 
-## Headline result
+
+## Two research parts
+1. **Event study (complete, unchanged):** do earnings announcements along SEC-disclosed supply links predict stock returns? Result: no delayed spillover. See the sections below, `docs/`, and `app.py`.
+2. **Customer-exposure pilot (feasibility only, no interface yet):** can we build a trustworthy "who depends on this company?" dataset from SEC filings, with percentages of revenue, fiscal years and filing evidence? See [exposure_pilot/docs/PILOT_REPORT.md](exposure_pilot/docs/PILOT_REPORT.md). Verdict: accuracy and multi-year tracking pass, coverage does not yet.
+
+## Part 1 headline result: event study
 | | |
 |---|---|
 | Relationships | 101 named pairs, 100 listed firms, each with a verbatim filing quote |
@@ -37,7 +42,8 @@ reproduce the reported numbers exactly (random seeds are fixed). Raw filing text
 
 ## Layout
 ```
-app.py                  Streamlit app
+exposure_pilot/         Part 2 pilot: scripts/, data/, docs/PILOT_REPORT.md
+app.py                  Streamlit app (Part 1 event study)
 app_data/               compact data the app reads (results.json is written by the analysis)
 scripts/                numbered pipeline (see run_pipeline.sh); phase1_exploration/ = early feasibility work
 data/                   derived data: pairs, first-disclosure dates, events, placebo events, prices, factors
