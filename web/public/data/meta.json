@@ -1,0 +1,41 @@
+{
+ "suppliers": 141,
+ "customers": 105,
+ "relationships": 222,
+ "pairYears": 534,
+ "filings": 141,
+ "textConfirmed": 169,
+ "companies": 238,
+ "candidateRows": 356,
+ "candidateSuppliers": 154,
+ "eventStudyLinks": 101,
+ "medianPct": 17.0,
+ "notInNewest": 28,
+ "over25": 57,
+ "fyRange": [
+  2023,
+  2026
+ ],
+ "dataThrough": "10-K filings filed June 2025 to November 2026",
+ "industries": [
+  "Agriculture",
+  "Autos & aerospace",
+  "Business services",
+  "Chemicals & pharma",
+  "Construction",
+  "Electronics & semiconductors",
+  "Finance & real estate",
+  "Food & consumer goods",
+  "Industrial manufacturing",
+  "Instruments & medical devices",
+  "Materials & paper",
+  "Mining & energy",
+  "Other manufacturing",
+  "Retail",
+  "Services & healthcare",
+  "Software & IT",
+  "Transportation",
+  "Utilities",
+  "Wholesale"
+ ]
+}

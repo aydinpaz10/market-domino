@@ -24,6 +24,20 @@ An interactive supply-chain intelligence project. It maps **named supplier→cus
 A phase 1 hint of a delayed *reversal* disappeared after controlling look-ahead bias, enlarging the sample and clustering errors.
 Details: [docs/PHASE2_RESULTS.md](docs/PHASE2_RESULTS.md) · paper: [docs/PAPER.md](docs/PAPER.md) · method: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
+## Product site (Next.js)
+The product experience lives in `web/` (Next.js, React, TypeScript, static export). The Streamlit app remains as the research lab.
+
+```bash
+# one-time: Node.js 20+ is required (https://nodejs.org)
+cd web && npm install
+npm run dev          # http://localhost:3000, hot reload
+npm run build        # static site in web/out (also type-checks)
+npm run start        # serve the built site at http://localhost:3000
+npm run test:data    # integrity checks on the exported data
+```
+
+To refresh the site's data after changing the research outputs: `.venv/bin/python exposure_pilot/scripts/16_export_web_data.py`. Design rationale: [docs/FRONTEND.md](docs/FRONTEND.md).
+
 ## Deployment
 The app is ready to deploy but **not deployed**; the repository is private. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the hosting recommendation and launch checklist, and [docs/QA_REPORT.md](docs/QA_REPORT.md) for the final QA.
 

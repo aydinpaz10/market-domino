@@ -1,5 +1,7 @@
 # Deployment plan and launch checklist
 
+> **Update:** the product site is now the Next.js app in `web/` (a static export). The Streamlit-specific sections below describe the research lab. For the product site, any static host works: **Vercel (Hobby)**, **Cloudflare Pages**, or **Netlify** all deploy it from the private GitHub repo with root directory `web`, build command `npm run build`, output directory `out`. Recommended: **Cloudflare Pages or Vercel**, because both connect to private repos on their free plans, serve from a CDN, and never sleep. GitHub Pages is free only for public repositories on a free account. Verify current free-plan limits at launch. Because the site is static, there is no server, database or secret to protect.
+
 *Status: app is ready to deploy but **not deployed**. The GitHub repository is private.*
 
 ## Recommended free host: Streamlit Community Cloud
