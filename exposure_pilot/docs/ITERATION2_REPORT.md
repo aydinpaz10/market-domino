@@ -69,9 +69,9 @@ Precision on the fresh holdouts (decisive items only; Wilson 95% CIs):
 
 ## 5. Coverage
 
-| Set | Suppliers | Customers | Supplier-customer pairs | Pair-years | Customers with 3+ / 5+ dependents | Median % | Pairs at or above 25% |
+| Set | Suppliers | Customers | Supplier-customer pairs | Pair-years | Customers with 3+ / 5+ dependents | Median % | Pairs at or above 25% in any year |
 |---|---|---|---|---|---|---|---|
-| **Core**: XBRL tiers A+B, resolved to a ticker | 142 | 105 | 224 | 538 | 18 / 7 | 17.0 | 67 |
+| **Core**: XBRL tiers A+B, resolved to a ticker | 141 | 105 | 222 | 534 | 18 / 7 | 17.0 | 66 |
 | **Extended**: core + XBRL named-unresolved + prose resolved | 251 | 261 | 432 | 897 | 23 / 13 | 17.0 | 135 |
 
 Compare with the pilot's 213 suppliers and 391 relationships: the extended set is about 18% larger in suppliers and 10% larger in relationships. The wider universe and the prose extractor added rows, but the tighter rules removed many that the pilot had counted.
@@ -94,14 +94,18 @@ Options:
 2. **Narrower first product:** a screener on the core set only, labeled "disclosed customers above 10% of revenue" with coverage stated plainly. Accurate enough today.
 3. **Stop here** and use the pilot, the iteration reports and the event study as the portfolio piece.
 
-## 7. Not done
+## 7. Screener built on the core set
+
+After review the narrow option was chosen. `views/exposure.py` is a second page of the Streamlit app (the event study is the other page, unchanged apart from moving to `views/event_study.py`). Data: `exposure_pilot/app_data/exposure_core.csv`, built by `scripts/15_build_app_data.py` from XBRL tiers A and B only (resolved customers). Two Duolingo rows (Apple, Alphabet) were removed by hand because the figures are app-store payment processing, not customers, which brought the core to 141 suppliers, 222 relationships. The page states its scope and limits at the top and in a *Coverage & limits* tab, flags 28 pairs whose newest filing year is not in the data, and does not claim completeness.
+
+## 8. Not done
 
 - Multi-year panel and consistency checks were not rerun for the 724 new filers; the pilot's tracking result stands for its 205 suppliers.
 - No fresh holdout after the last prose fixes.
 - No human audit.
-- No customer revenue-at-risk calculator or screener interface, as instructed.
+- The screener is limited to the core set; the broader extended set (prose rows, unresolved names) is not exposed in the interface.
 
-## 8. Reproducing
+## 9. Reproducing
 
 ```bash
 export SEC_CONTACT_EMAIL=you@example.com
@@ -112,6 +116,8 @@ python exposure_pilot/scripts/03_resolve.py exposure_pilot/data/extract_latest2.
 python exposure_pilot/scripts/05b_quality_v5.py exposure_pilot/data/relationships_latest2.csv exposure_pilot/data/relationships_v5.csv
 python exposure_pilot/scripts/09_prose_run.py exposure_pilot/data/candidates_all.csv exposure_pilot/data/prose_latest.jsonl
 python exposure_pilot/scripts/11_unify.py
+python exposure_pilot/scripts/15_build_app_data.py   # screener dataset
+streamlit run app.py
 ```
 
 Review packets, both reviewers' labels, and the merged review table are in `exposure_pilot/data/v5_*`, `v6_*`, `v7_*` and `v5v6v7_review_merged.csv`.

@@ -7,8 +7,8 @@ An interactive supply-chain intelligence project. It maps **named supplier→cus
 
 
 ## Two research parts
-1. **Event study (complete, unchanged):** do earnings announcements along SEC-disclosed supply links predict stock returns? Result: no delayed spillover. See the sections below, `docs/`, and `app.py`.
-2. **Customer-exposure pilot (feasibility only, no interface yet):** can we build a trustworthy "who depends on this company?" dataset from SEC filings, with percentages of revenue, fiscal years and filing evidence? See [exposure_pilot/docs/PILOT_REPORT.md](exposure_pilot/docs/PILOT_REPORT.md) and its [iteration 2 follow-up](exposure_pilot/docs/ITERATION2_REPORT.md). Verdict: accuracy and multi-year tracking pass, coverage does not yet.
+1. **Event study (complete, unchanged):** do earnings announcements along SEC-disclosed supply links predict stock returns? Result: no delayed spillover. See the sections below, `docs/`, and `views/event_study.py`.
+2. **Customer-exposure screener (narrow, verified core set):** can we build a trustworthy "who depends on this company?" dataset from SEC filings, with percentages of revenue, fiscal years and filing evidence? See [exposure_pilot/docs/PILOT_REPORT.md](exposure_pilot/docs/PILOT_REPORT.md) and its [iteration 2 follow-up](exposure_pilot/docs/ITERATION2_REPORT.md). Verdict: accuracy passes, coverage does not yet, so the screener is deliberately limited to the verified core (141 suppliers, 105 customers, 222 relationships) and says so on every page. Four views: *who depends on this company*, supplier lookup, a first-order revenue-at-risk calculator, and a concentration screener, each with the filing excerpt behind the number.
 
 ## Part 1 headline result: event study
 | | |
@@ -42,8 +42,10 @@ reproduce the reported numbers exactly (random seeds are fixed). Raw filing text
 
 ## Layout
 ```
-exposure_pilot/         Part 2 pilot: scripts/, data/, docs/PILOT_REPORT.md
-app.py                  Streamlit app (Part 1 event study)
+exposure_pilot/         Part 2: scripts/, data/, app_data/ (screener dataset), docs/ (pilot + iteration 2 reports)
+app.py                  Streamlit entry point (navigation between the two parts)
+views/exposure.py       Part 2 screener page
+views/event_study.py    Part 1 event-study page
 app_data/               compact data the app reads (results.json is written by the analysis)
 scripts/                numbered pipeline (see run_pipeline.sh); phase1_exploration/ = early feasibility work
 data/                   derived data: pairs, first-disclosure dates, events, placebo events, prices, factors
