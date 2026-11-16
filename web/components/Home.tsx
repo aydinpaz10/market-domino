@@ -50,7 +50,7 @@ export function Home({ meta, companies, preview, featured, example }: { meta: Me
         <div className="card grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
           {metrics.map((m) => (<div key={m.l} className="px-6 py-6"><div className="text-4xl font-semibold tracking-tight"><AnimatedNumber value={m.v} /></div><div className="mt-1 text-sm text-muted">{m.l}</div></div>))}
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-dim">Verified set only: {meta.textConfirmed} of {meta.relationships} relationships are also confirmed in the filing text. Kept separately: <Link className="text-brand hover:underline" href="/documented/">{meta.documented} documented links</Link> (named customers, no percentage) and <Link className="text-brand hover:underline" href="/leads/">{meta.candidateRows} unverified leads</Link>. Search covers {meta.indexCompanies.toLocaleString()} listed companies, and every search ends in an answer: relationships, or an honest status.</p>
+        <p className="mt-3 text-xs leading-relaxed text-dim">Verified set only: {meta.textConfirmed} of {meta.relationships} relationships are also confirmed in the filing text. Kept separately: <Link className="text-brand hover:underline" href="/documented/">{meta.documented} documented links</Link> (named customers, no percentage) and <Link className="text-brand hover:underline" href="/leads/">{meta.candidateRows} unverified leads</Link>. Search lists the {meta.searchable.toLocaleString()} companies that have at least one verified or documented relationship; {meta.screened.toLocaleString()} companies have had their own annual report screened.</p>
       </section>
 
       <section className="container-x mt-24">

@@ -1,0 +1,102 @@
+id,verdict,issue,ticker_ok,note
+1001,correct,,yes,Evidence supports claim
+1002,correct,,yes,Evidence supports claim
+1003,incorrect,wrong_basis,yes,"US gross revenue basis, not total revenue"
+1004,correct,,yes,Evidence supports claim
+1005,incorrect,wrong_basis,yes,"US gross revenue basis, not total revenue"
+1006,correct,,yes,Evidence supports claim
+1007,correct,,yes,Evidence supports claim
+1008,correct,,yes,Evidence supports claim
+1009,correct,,yes,Evidence supports claim
+1010,incorrect,other,yes,"DS Smith is an acquired subsidiary, not a customer"
+1011,correct,,yes,Evidence supports claim
+1012,correct,,yes,Evidence supports claim
+1013,correct,,yes,Evidence supports claim
+1014,correct,,yes,Evidence supports claim
+1015,correct,,yes,Evidence supports claim
+1016,correct,,yes,Evidence supports claim
+1017,correct,,yes,Evidence supports claim
+1018,correct,,yes,Evidence supports claim
+1019,correct,,yes,Evidence supports claim
+1020,incorrect,wrong_direction,yes,"BitGo is custodian/service provider, not customer"
+1021,correct,,yes,Evidence supports claim
+1022,correct,,yes,Evidence supports claim
+1023,correct,,yes,Evidence supports claim
+1024,correct,,yes,Evidence supports claim
+1025,correct,,yes,Evidence supports claim
+1026,incorrect,other,yes,"Evidence says less than 10%, no exact value"
+1027,correct,,yes,Evidence supports claim
+1028,correct,,yes,Evidence supports claim
+1029,correct,,yes,Evidence supports claim
+1030,correct,,yes,Evidence supports claim
+1031,correct,,yes,Evidence supports claim
+1032,incorrect,other,yes,"Carriers are customers of distributors, not direct customers"
+1033,correct,,yes,Evidence supports claim
+1034,incorrect,other,yes,Only says Wayfair above 10% threshold; no 10% value
+1035,correct,,yes,Evidence supports claim
+1036,incorrect,category_not_customer,yes,"Amazon is a sales platform, not buyer"
+1037,correct,,yes,Evidence supports claim
+1038,correct,,yes,Evidence supports claim
+1039,incorrect,wrong_direction,yes,"Nike is a vendor to the retailer, not customer"
+1040,correct,,yes,Evidence supports claim
+1041,correct,,yes,Evidence supports claim
+1042,correct,,yes,Evidence supports claim
+1043,correct,,yes,Evidence supports claim
+1044,incorrect,other,yes,"Carriers are customers of distributors, not direct customers"
+1045,correct,,yes,Evidence supports claim
+1046,correct,,yes,Evidence supports claim
+1047,correct,,yes,Evidence supports claim
+1048,correct,,yes,Evidence supports claim
+1049,correct,,yes,Evidence supports claim
+1050,correct,,yes,Evidence supports claim
+1051,correct,,yes,Evidence supports claim
+1052,correct,,yes,Evidence supports claim
+1053,correct,,yes,Evidence supports claim
+1054,correct,,yes,Evidence supports claim
+1055,correct,,yes,Evidence supports claim
+1056,incorrect,wrong_basis,yes,"US gross revenue basis, not total revenue"
+1057,correct,,yes,Evidence supports claim
+1058,correct,,yes,Evidence supports claim
+1059,incorrect,other,yes,"Carriers are customers of distributors, not direct customers"
+1060,correct,,yes,Evidence supports claim
+1061,correct,,yes,Evidence supports claim
+1062,incorrect,category_not_customer,yes,"Amazon is a sales platform, not buyer"
+1063,correct,,yes,Evidence supports claim
+1064,correct,,yes,Evidence supports claim
+1065,correct,,yes,Evidence supports claim
+1066,correct,,yes,Evidence supports claim
+1067,correct,,yes,Evidence supports claim
+1068,incorrect,wrong_basis,yes,"US gross revenue basis, not total revenue"
+1069,incorrect,other,yes,"Carriers are customers of distributors, not direct customers"
+1070,correct,,yes,Evidence supports claim
+1071,correct,,yes,Evidence supports claim
+1072,correct,,yes,Evidence supports claim
+1073,correct,,yes,Evidence supports claim
+1074,incorrect,other,yes,"Carriers are customers of distributors, not direct customers"
+1075,correct,,yes,Evidence supports claim
+1076,correct,,yes,Evidence supports claim
+1077,correct,,yes,Evidence supports claim
+1078,correct,,yes,Evidence supports claim
+1079,incorrect,wrong_direction,yes,"BitGo is custodian/service provider, not customer"
+1080,correct,,yes,Evidence supports claim
+1081,correct,,yes,Evidence supports claim
+1082,correct,,yes,Evidence supports claim
+1083,correct,,yes,Evidence supports claim
+1084,correct,,yes,Evidence supports claim
+1085,correct,,yes,Evidence supports claim
+1086,correct,,yes,Evidence supports claim
+1087,correct,,yes,Evidence supports claim
+1088,correct,,yes,Evidence supports claim
+1089,correct,,yes,Evidence supports claim
+1090,correct,,yes,Evidence supports claim
+1091,correct,,yes,Evidence supports claim
+1092,incorrect,wrong_basis,yes,"US gross revenue basis, not total revenue"
+1093,correct,,yes,Evidence supports claim
+1094,correct,,yes,Evidence supports claim
+1095,correct,,yes,Evidence supports claim
+1096,correct,,yes,Evidence supports claim
+1097,incorrect,other,yes,"Carriers are customers of distributors, not direct customers"
+1098,correct,,yes,Evidence supports claim
+1099,correct,,yes,Evidence supports claim
+1100,correct,,yes,Evidence supports claim
+1101,unverified,,yes,Year column headers not visible; Ameresco row combined with Sacramento Sewer

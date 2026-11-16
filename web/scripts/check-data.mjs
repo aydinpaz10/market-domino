@@ -41,20 +41,30 @@ for (const d of docs) {
 }
 ok(pairs.every((p) => !("cue" in p)), "verified pairs must not contain documented fields");
 for (const p of pairs) if (p.source === "v2") { ok(p.nameInFiling && p.resolution, `v2 pair lacks name/resolution ${p.supplier}>${p.customer}`); ok(p.confirmed === true, `v2 pair must be text-confirmed ${p.supplier}>${p.customer}`); }
-const ST = new Set(["verified", "documented", "insufficient", "none_found", "not_researched"]); const RS = new Set(["verified", "documented", "insufficient", "none_found", "not_researched", "searched_none"]);
-ok(index.length === meta.indexCompanies && new Set(index.map((x) => x.t)).size === index.length, "index size/uniqueness");
+// Public index = companies with at least one verified OR documented relationship (as supplier or customer). Nothing else is searchable.
+ok(index.length === meta.indexCompanies && index.length === meta.searchable && new Set(index.map((x) => x.t)).size === index.length, "index size/uniqueness");
 const verifiedT = new Set(); for (const p of pairs) { verifiedT.add(p.supplier); verifiedT.add(p.customer); }
+const docT = new Set(); for (const d of docs) { docT.add(d.supplier); docT.add(d.customer); }
 for (const x of index) {
-  ok(ST.has(x.st) && RS.has(x.ss) && RS.has(x.cs), `bad status ${x.t}`);
+  ok(x.d + x.c + x.dd + x.dc > 0, `searchable company without evidence: ${x.t}`);
+  ok(x.st === "verified" || x.st === "documented", `bad status ${x.t}: ${x.st}`);
   ok((x.st === "verified") === (x.d + x.c > 0), `status/verified mismatch ${x.t}`);
-  if (x.d + x.c > 0) ok(verifiedT.has(x.t), `${x.t} flagged verified but absent from pairs`);
-  const has = fs.existsSync(path.join(D, "company", `${x.t}.json`)); ok(has === (x.st === "verified" || x.dd + x.dc > 0), `company file presence mismatch ${x.t}`);
-  if (x.st === "not_researched") ok(x.p === 0 && x.d + x.c + x.dd + x.dc === 0, `not_researched company has data ${x.t}`);
+  ok(verifiedT.has(x.t) || docT.has(x.t), `${x.t} is searchable but has no verified or documented relationship`);
+  ok(fs.existsSync(path.join(D, "company", `${x.t}.json`)), `missing company file ${x.t}`);
 }
-for (const t of verifiedT) ok(index.some((x) => x.t === t), `verified ticker missing from index ${t}`);
-ok(index.some((x) => x.t === "META") && index.some((x) => x.t === "TSLA") && index.some((x) => x.t === "JPM"), "major companies must be searchable (META/TSLA/JPM)");
-ok(index.find((x) => x.t === "GOOGL")?.a.includes("google") && index.find((x) => x.t === "META")?.a.includes("facebook"), "aliases missing (google/facebook)");
+for (const t of new Set([...verifiedT, ...docT])) ok(index.some((x) => x.t === t), `company with evidence missing from index ${t}`);
+ok(fs.readdirSync(path.join(D, "company")).length === index.length, "company files must match the index exactly (no pages for companies without evidence)");
+// Unverified leads never make a company searchable
+const evidenceT = new Set([...verifiedT, ...docT]); let leadOnly = 0;
+for (const l of leads) for (const t of [l.supplier, l.customerTicker]) if (t && !evidenceT.has(t)) { leadOnly++; ok(!index.some((x) => x.t === t), `lead-only company is searchable: ${t}`); }
+ok(!fs.existsSync(path.join(D, "..", "..", "app", "c")), "the status-page route must not exist");
+ok(meta.screened >= 1 && meta.listedUniverse >= meta.screened && meta.searchable <= meta.listedUniverse + 1000, "meta screened/searchable/universe counts");
+ok(!("not_researched" in (meta.statusCounts ?? {})), "public meta must not expose non-evidence status counts");
+ok(!fs.existsSync(path.join(D, "universe_status.csv")), "the internal universe file must not be published");
+ok(index.every((x) => x.ss !== undefined), "role statuses missing");
+// Walmart-style companies: searchable because OTHER companies disclose them, regardless of their own filing
+for (const t of ["WMT", "AMZN", "HD"]) { const x = index.find((y) => y.t === t); ok(x && x.d > 0, `${t} must be searchable through suppliers that disclose it`); }
 // Static output exists for every covered company page and the status page
-if (fs.existsSync(path.join(process.cwd(), "out"))) { for (const x of index.filter((y) => y.st === "verified" || y.dd + y.dc > 0)) ok(fs.existsSync(path.join(process.cwd(), "out", "company", x.t, "index.html")), `missing static page ${x.t}`); ok(fs.existsSync(path.join(process.cwd(), "out", "c", "index.html")) && fs.existsSync(path.join(process.cwd(), "out", "documented", "index.html")), "missing /c or /documented page"); }
+if (fs.existsSync(path.join(process.cwd(), "out"))) { for (const x of index) ok(fs.existsSync(path.join(process.cwd(), "out", "company", x.t, "index.html")), `missing static page ${x.t}`); ok(fs.existsSync(path.join(process.cwd(), "out", "documented", "index.html")) && !fs.existsSync(path.join(process.cwd(), "out", "c", "index.html")), "missing /documented page or stray /c page"); }
 console.log(`${fail ? "FAILED" : "OK"}: ${pairs.length} pairs, ${companies.length} company pages, ${pts} yearly points (${confirmedPts} text-confirmed, each verified to contain its percent), ${leads.length} leads, ${research.links.length} research links`);
 process.exit(fail ? 1 : 0);

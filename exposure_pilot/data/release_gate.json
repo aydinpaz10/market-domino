@@ -2,13 +2,14 @@
  "include_v2_verified": true,
  "include_documented": true,
  "include_v2_leads": true,
- "rule": "A tier (text-confirmed) new verified pairs need >=90% reviewed precision; documented >=85%; both reviewed by two independent reviewers on fresh samples; unaudited rows excluded.",
+ "rule": "A tier (text-confirmed) new verified pairs need >=90% reviewed precision; documented >=85%; both reviewed by two independent reviewers on fresh samples; unaudited rows excluded. Companies are searchable only with at least one verified or documented relationship.",
  "leads_precision_label": "about 90% (reviewed)",
  "evidence": {
   "v2_verified": "29 of 34 correct before fixes, 3 of the 5 errors were a fiscal-year label bug since fixed; fresh sample after fixes 7 of 8; pooled 38 of 40 after deterministic fixes (in-sample for the fixes)",
   "documented": "fresh sample after hardening: 44 of 50 correct (88%, 95% CI 76-94%); first sample 47 of 58 (81%)",
   "leads": "fresh 24 of 24; earlier 26 of 30",
-  "v2_text": "prose-read percentages (resolver v2): fresh sample 24 of 24 correct; earlier sample 26 of 30; pooled 50 of 54 (93%) before the vendor-context guard"
+  "v2_text": "prose-read percentages (resolver v2): fresh sample 24 of 24 correct; earlier sample 26 of 30; pooled 50 of 54 (93%) before the vendor-context guard",
+  "expansion": "1,024 additional annual reports (deduplicated by filer). Every relationship they add (12 verified XBRL pairs, 4 text-read, 19 documented) was individually reviewed: 32 of 32 correct by two-reviewer consensus, 3 more by one reviewer; pairs two reviewers could not audit are held back (28)."
  },
  "human_audit": "pending",
  "include_v2_text": true

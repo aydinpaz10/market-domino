@@ -49,11 +49,18 @@ docs = [dict(supplier=r.supplier, supplierName=names[r.supplier], customer=r.cus
 json.dump(docs, open(OUT / "documented.json", "w"), separators=(",", ":"))
 
 # ---------- processed filers, disclosure facts
-cand = pd.concat([pd.read_csv(D + f, dtype={"cik": str}) for f in ("candidates_all.csv", "candidates_expand1.csv")]).drop_duplicates("adsh"); proc = {r.ticker: r.period for r in cand.itertuples()}
-fx = pd.read_csv(D + "relationships_v2_all.csv", usecols=["supplier", "entity_type"], dtype=str); nfact = fx.groupby(["supplier", "entity_type"]).size().unstack(fill_value=0)
+import glob
+import glob
+cand = pd.concat([pd.read_csv(f, dtype={"cik": str}) for f in ["exposure_pilot/data/candidates_all.csv"] + sorted(glob.glob(D + "candidates_expand*.csv"))]).drop_duplicates("adsh")
+proc_cik = {str(c).lstrip("0") for c in cand.cik}                                   # SEC filer IDs whose own latest annual report we read
+cik_of = {t: str(r["cik"]).lstrip("0") for t, r in exlisted.items()}
+fx = pd.read_csv(D + "relationships_v2_all.csv", usecols=["cik", "entity_type"], dtype=str); fx["cik"] = fx.cik.str.lstrip("0"); nfact = fx.groupby(["cik", "entity_type"]).size().unstack(fill_value=0)
+nolookup = {json.loads(l)["ticker"] for l in open(D + "expand2_lookup.jsonl") if not json.loads(l).get("found")} if pathlib.Path(D + "expand2_lookup.jsonl").exists() else set()
+def screened(t): return cik_of.get(t) in proc_cik
 def own_status(t):
-    if t not in proc: return "not_researched"
-    named = int(nfact.loc[t, "named"]) if t in nfact.index and "named" in nfact.columns else 0; anon = int(nfact.loc[t, "anonymous"]) if t in nfact.index and "anonymous" in nfact.columns else 0
+    c = cik_of.get(t)
+    if c not in proc_cik: return "not_researched"
+    named = int(nfact.loc[c, "named"]) if c in nfact.index and "named" in nfact.columns else 0; anon = int(nfact.loc[c, "anonymous"]) if c in nfact.index and "anonymous" in nfact.columns else 0
     return "insufficient" if (named + anon) > 0 else "none_found"
 def edge(p, role):
     o = p["supplier"] if role == "dependents" else p["customer"]
@@ -78,23 +85,26 @@ for t in every:
     own = own_status(t); sup_st = "verified" if cus else "documented" if dcus else own; cust_st = "verified" if dep else "documented" if ddep else "searched_none"
     top = "verified" if (dep or cus) else "documented" if (ddep or dcus) else ("insufficient" if own == "insufficient" else "none_found" if own == "none_found" else "not_researched")
     n = names.get(t) or short(t, legal[t])
-    index.append(dict(t=t, n=n, l=legal[t], i=ind.get(t), d=len(dep), c=len(cus), dd=len(ddep), dc=len(dcus), top=max([x["latestPct"] for x in dep + cus] or [0]), st=top, ss=sup_st, cs=cust_st, p=1 if t in proc else 0, a=sorted(ALIAS.get(t, []))))
+    index.append(dict(t=t, n=n, l=legal[t], i=ind.get(t), d=len(dep), c=len(cus), dd=len(ddep), dc=len(dcus), top=max([x["latestPct"] for x in dep + cus] or [0]), st=top, ss=sup_st, cs=cust_st, p=1 if screened(t) else 0, a=sorted(ALIAS.get(t, []))))
     if dep or cus or ddep or dcus:
         covered.append(t); json.dump(dict(ticker=t, name=n, legalName=legal[t], industry=ind.get(t), dependents=dep, customers=cus, documented=dict(asCustomer=ddep, asSupplier=dcus), status=dict(asSupplier=sup_st, asCustomer=cust_st)), open(OUT / "company" / f"{t}.json", "w"), separators=(",", ":"))
-json.dump(index, open(OUT / "index.json", "w"), separators=(",", ":"))
-json.dump([x for x in index if x["st"] == "verified" or x["dd"] or x["dc"]], open(OUT / "companies.json", "w"), separators=(",", ":"))   # covered companies (static pages)
-
+# internal research universe (every listed company, with screening status); NOT published
+uni = pd.DataFrame([dict(ticker=x["t"], name=x["l"], status=x["st"], screened=x["p"], no_us_annual_report_in_window=int(x["t"] in nolookup), verified_relationships=x["d"] + x["c"], documented_relationships=x["dd"] + x["dc"], dependents=x["d"], customers=x["c"], doc_as_customer=x["dd"], doc_as_supplier=x["dc"]) for x in index])
+uni.to_csv(D + "universe_status.csv", index=False)
+public = [x for x in index if (x["d"] + x["c"] + x["dd"] + x["dc"]) > 0]          # searchable = at least one verified OR documented relationship
+json.dump(public, open(OUT / "index.json", "w"), separators=(",", ":"))
+json.dump(public, open(OUT / "companies.json", "w"), separators=(",", ":"))
 for p in pairs: p["supplierName"] = names[p["supplier"]]; p["customerName"] = names[p["customer"]]
 json.dump([{k: v for k, v in p.items() if k != "series"} | dict(trend=[[x["fy"], x["pct"]] for x in p["series"]]) for p in pairs], open(OUT / "pairs.json", "w"), separators=(",", ":"))
 
 # ---------- unverified leads (v1 leads + gated v2 leads), deduplicated against verified pairs
 cand_l = pd.read_csv(A + "exposure_candidates.csv"); cand_l["evidence"] = cand_l.evidence.fillna("")
 cj = [dict(supplier=r.supplier, supplierName=r.supplier_name, customer=str(r.customer), customerTicker=(r.customer_ticker if isinstance(r.customer_ticker, str) else None), fy=int(r.fy), pct=round(float(r.percent), 2), method=r.method, measuredPrecision=r.measured_precision, evidence=fix(r.evidence), filingUrl=r.filing_url)
-      for r in cand_l.sort_values(["fy", "percent"], ascending=False).itertuples() if (r.supplier, r.customer_ticker) not in vp]
+      for r in cand_l.sort_values(["fy", "percent"], ascending=False).itertuples() if (r.supplier, r.customer_ticker) not in vp and (r.supplier, r.customer_ticker) not in {(d["supplier"], d["customer"]) for d in docs}]
 if gate.get("include_v2_leads"):
     l2 = pd.read_csv(D + "leads_v2.csv", dtype={"cik": str}); have = {(x["supplier"], x["customerTicker"]) for x in cj}
     for r in l2.sort_values(["fy", "percent"], ascending=False).itertuples():
-        if (r.supplier, r.customer_ticker) in vp or (r.supplier, r.customer_ticker) in have: continue
+        if (r.supplier, r.customer_ticker) in vp or (r.supplier, r.customer_ticker) in have or (r.supplier, r.customer_ticker) in {(d["supplier"], d["customer"]) for d in docs}: continue
         cj.append(dict(supplier=r.supplier, supplierName=pretty(r.supplier_name), customer=names.get(r.customer_ticker, r.customer_name), customerTicker=r.customer_ticker, fy=int(r.fy), pct=round(float(r.percent), 2), method="Read from filing text, listed company (v2 rules)",
                        measuredPrecision=gate.get("leads_precision_label", "about 85% (reviewed)"), evidence=fix(r.evidence), filingUrl=f"https://www.sec.gov/Archives/edgar/data/{int(r.cik)}/{str(r.adsh).replace('-', '')}/"))
 json.dump(cj, open(OUT / "candidates.json", "w"), separators=(",", ":"))
@@ -103,11 +113,11 @@ json.dump(cj, open(OUT / "candidates.json", "w"), separators=(",", ":"))
 R = json.load(open("app_data/results.json")); nm = json.load(open("app_data/names.json")); ep = pd.read_csv("app_data/pairs.csv"); tested = set(pd.read_csv("app_data/events.csv").pair)
 links = [dict(supplier=r.supplier, customer=r.customer, supplierName=nm.get(r.supplier, r.supplier), customerName=nm.get(r.customer, r.customer), filingDate=r.filing_date, period=str(r.period), quote=fix(r.evidence_quote), url=r.url, sourceFiler=r.source_filer, tested=r.pair in tested) for r in ep.itertuples()]
 json.dump(dict(results=R, links=links), open(OUT / "research.json", "w"), separators=(",", ":"))
-st = pd.Series([x["st"] for x in index]).value_counts().to_dict()
+st = pd.Series([x["st"] for x in index]).value_counts().to_dict(); screened = int(sum(x["p"] for x in index))
 meta = dict(suppliers=int(core.supplier.nunique()), customers=int(core.customer_ticker.nunique()), relationships=len(pairs), pairYears=len(core), filings=int(core.filing_url.nunique()), textConfirmed=int(sum(p["confirmed"] for p in pairs)),
-            companies=len(covered), candidateRows=len(cj), candidateSuppliers=int(pd.Series([x["supplier"] for x in cj]).nunique()), eventStudyLinks=len(links), medianPct=round(float(pd.Series([p["latestPct"] for p in pairs]).median()), 1),
+            companies=len(public), searchable=len(public), screened=screened, listedUniverse=len(index), candidateRows=len(cj), candidateSuppliers=int(pd.Series([x["supplier"] for x in cj]).nunique()), eventStudyLinks=len(links), medianPct=round(float(pd.Series([p["latestPct"] for p in pairs]).median()), 1),
             notInNewest=int(sum(p["notInNewest"] for p in pairs)), over25=int(sum(p["latestPct"] >= 25 for p in pairs)), fyRange=[int(core.fy.min()), int(core.fy.max())], dataThrough="10-K filings filed June 2025 to November 2026",
-            industries=sorted(set(i for i in ind.values() if i)), documented=len(docs), documentedSuppliers=len({d["supplier"] for d in docs}), documentedCustomers=len({d["customer"] for d in docs}), indexCompanies=len(index), statusCounts=st,
+            industries=sorted(set(i for i in ind.values() if i)), documented=len(docs), documentedSuppliers=len({d["supplier"] for d in docs}), documentedCustomers=len({d["customer"] for d in docs}), indexCompanies=len(public), statusCounts={k: v for k, v in st.items() if k in ("verified", "documented")},
             filingsSearched=int(len(cand)), v2Included=bool(gate.get("include_v2_verified")), v2Pairs=int(sum(p["source"] == "v2" for p in pairs)), gate=gate)
 json.dump(meta, open(OUT / "meta.json", "w"), indent=1)
-print("verified pairs", len(pairs), "(v2:", meta["v2Pairs"], ") | documented", len(docs), "| leads", len(cj), "| index", len(index), "| static company pages", len(covered), "| status", st)
+print("verified pairs", len(pairs), "(v2:", meta["v2Pairs"], ") | documented", len(docs), "| leads", len(cj), "| SEARCHABLE", len(public), "| screened (own filing processed)", screened, "| listed universe", len(index), "| status", st)

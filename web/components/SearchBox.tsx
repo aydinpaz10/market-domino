@@ -6,11 +6,10 @@ import { matchedAlias, searchCompanies } from "@/lib/search";
 import { companyHref, useCompanies } from "@/lib/useCompanies";
 
 function StatusTag({ c }: { c: IndexCo }) {
-  if (c.st === "verified") return <span className="text-ok">{c.d > 0 ? `${c.d} ${c.d === 1 ? "supplier depends" : "suppliers depend"}` : `${c.c} disclosed ${c.c === 1 ? "customer" : "customers"}`}{c.dd + c.dc > 0 ? ` · +${c.dd + c.dc} documented` : ""}</span>;
-  if (c.st === "documented") return <span className="text-brand">{c.dd + c.dc} documented {c.dd + c.dc === 1 ? "link" : "links"}</span>;
-  if (c.st === "insufficient") return <span className="text-warn">Researched · limited disclosure</span>;
-  if (c.st === "none_found") return <span className="text-muted">Researched · none found</span>;
-  return <span className="text-dim">Not yet researched</span>;
+  const v = c.d > 0 ? `${c.d} ${c.d === 1 ? "supplier depends" : "suppliers depend"}` : c.c > 0 ? `${c.c} disclosed ${c.c === 1 ? "customer" : "customers"}` : "";
+  const doc = c.dd + c.dc;
+  if (v) return <span className="text-ok">{v}{doc > 0 ? ` · +${doc} documented` : ""}</span>;
+  return <span className="text-brand">{doc} documented {doc === 1 ? "link" : "links"}</span>;
 }
 
 export function SearchBox({ initial, variant = "hero", autoFocus = false, onDone }: { initial?: IndexCo[]; variant?: "hero" | "palette"; autoFocus?: boolean; onDone?: () => void }) {
@@ -55,7 +54,7 @@ export function SearchBox({ initial, variant = "hero", autoFocus = false, onDone
             </li>
           ))}
           {!results.length && (
-            <li className="px-4 py-5 text-sm text-muted">No listed company matches “{q}”. Try the ticker or the full company name. <a href="/method/" className="text-brand underline">What the statuses mean</a>.</li>
+            <li className="px-4 py-5 text-sm text-muted">No company with documented relationships matches “{q}”. Market Domino lists only companies that SEC filings name in a customer relationship. <a href="/method/" className="text-brand underline">What is included</a>.</li>
           )}
         </ul>
       )}

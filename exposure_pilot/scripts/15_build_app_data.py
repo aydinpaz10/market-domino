@@ -2,7 +2,8 @@
 import json, re, pandas as pd
 D = "exposure_pilot/data/"
 u = pd.read_csv(D + "relationships_unified.csv"); u = u[~u.dup_of_xbrl & u.tier.isin(["A_resolved_confirmed", "B_resolved_unconfirmed"]) & u.customer_ticker.notna()].copy()
-c = pd.concat([pd.read_csv(D + f, dtype={"cik": str}) for f in ("candidates_all.csv", "candidates_expand1.csv")]).drop_duplicates("adsh").set_index("adsh")
+import glob
+c = pd.concat([pd.read_csv(f, dtype={"cik": str}) for f in [D + "candidates_all.csv"] + sorted(glob.glob(D + "candidates_expand*.csv"))]).drop_duplicates("adsh").set_index("adsh")
 tick = json.load(open(D + "company_tickers.json")); fix = lambda t: re.sub(r"'S\b", "'s", str(t).title()); tname = {v["ticker"]: fix(v["title"]) for v in tick.values()}
 import sys; sys.path.insert(0, "exposure_pilot/scripts"); from fyfix import fy_label
 _v5 = pd.read_csv(D + "relationships_v5.csv", dtype={"cik": str}); _pe = _v5.drop_duplicates(["supplier", "customer_ticker", "fy_end"]).set_index(["supplier", "customer_ticker", "fy_end"]).period_end

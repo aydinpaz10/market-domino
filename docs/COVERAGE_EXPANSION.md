@@ -64,3 +64,34 @@ The verified v1 core (`exposure_core.csv`, 222 relationships) is frozen; its onl
 | **4,127 listed companies are "not yet researched"** | We have not processed their own filings. Processing every remaining Nasdaq and NYSE operating company would be about 3,100 filings, roughly 740 MB, around 25 minutes at the SEC's fair-use rate. Expected yield for verified percentages is low (they did not match our concentration queries), but it would turn "not yet researched" into "researched: none found" or "documented" for most of them. **Not run: needs your approval.** |
 | Human audit | 60-item sheet ready. |
 | Recall ceiling | Large companies rarely name customers, so their relationships live in other companies' filings. More recall needs a wider supplier universe, not a better extractor. |
+
+---
+
+## 7. Phase 2: screen the whole universe, publish only what has evidence
+
+**Product rule (changed on request):** search, autocomplete and the explorer list a company only if Market Domino holds **at least one verified relationship or one documented named-customer relationship** involving it, as supplier or as customer. The complete listed universe is kept internally (`exposure_pilot/data/universe_status.csv`, never published) for research. Unverified leads never make a company searchable, and leads that duplicate a verified or documented pair are removed from the leads page. The earlier "status pages" for companies without evidence were removed.
+
+A company can be searchable because *other* companies disclose it. Walmart is searchable through 41 suppliers that name it as a major customer, although Walmart's own filings name no customers with revenue shares; the page says so.
+
+### What was screened
+
+| | Count |
+|---|---|
+| Listed companies in the research universe (Nasdaq and NYSE operating companies, from SEC's ticker file) | 7,290 |
+| **Screened** (the company's own latest annual report was read) | **5,280** (72%) |
+| Not screened | 2,010, of which **1,919 file no US 10-K** since June 2025 (foreign private issuers, funds, shells) and about 90 are share-class or lookup gaps |
+| Annual reports read in total | 4,801 |
+| Screened but with no relationship evidence (internal only, not searchable) | 4,900 |
+| **Searchable** (verified or documented relationship exists) | **429** (327 verified, 102 documented-only) |
+| Searchable only through other companies' filings (own report not read) | 49 |
+
+Expansion run: 4,131 submissions lookups to find each unprocessed company's latest 10-K, then about 1,000 unique annual reports downloaded (about 300 MB), after deduplicating by SEC filer ID. **The first pass counted 2,212 filings because share classes, warrants and preferreds of the same company each looked like a separate filer; those duplicates inflated the sample and were removed.** Documented relationships grew from 106 to 127 and verified pairs stayed near 321 (new pairs +13, offset by pairs held back or removed by the new guards). Most newly screened companies simply disclose no named customers.
+
+### Validation of the expansion
+
+Holdout v10 (101 rows, two reviewers) on relationships from the newly screened companies: 77%, 73% and 80% precision before fixes (new XBRL pairs, text-read pairs, documented). The errors fell into classes that were then guarded: percentages of *U.S. gross revenue* or product revenue only, acquired companies mistaken for customers, "less than 10%" thresholds, vendors mistaken for customers (retailers' brands), customers of a distributor, custodians and sales platforms. After the guards, every relationship the new filings contribute (12 verified XBRL pairs, 4 text-read, 19 documented) was individually reviewed: **32 of 32 correct by two-reviewer consensus**, plus 3 more reviewed by one reviewer. The guards were written from those same items, so this is a complete audit of the added data, not an out-of-sample estimate. Pairs two reviewers could not audit from the evidence shown (28) are **held back** from the verified tiers (`holdback_unverified.csv`).
+
+### Tests (all pass)
+
+- `node scripts/check-data.mjs`: 321 verified pairs; every text-confirmed point's excerpt contains its figure; every searchable company has verified or documented evidence; company files match the index exactly; leads-only companies are not searchable; documented rows carry no percentage and never duplicate verified pairs; the internal universe file is not published; Walmart, Amazon and Home Depot are searchable through suppliers.
+- `node scripts/check-search.mjs`: 389 checks. The 95 probe companies with evidence are found by ticker, full name and alias; the 61 without evidence are correctly absent; exact ticker and exact company name rank first (`WMT`, `walmart`, `ford` returns Ford, `T` returns AT&T); nonsense queries return nothing.

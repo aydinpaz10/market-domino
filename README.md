@@ -36,7 +36,7 @@ npm run start        # serve the built site at http://localhost:3000
 npm run test:data    # integrity checks on the exported data
 ```
 
-Coverage work (audit, targets, validation, results): [docs/COVERAGE_EXPANSION.md](docs/COVERAGE_EXPANSION.md). Tests: `npm test` runs the data-integrity and search-regression checks.
+Public search lists only companies with verified or documented relationships; the full screened universe stays internal. Coverage work (audit, targets, validation, results): [docs/COVERAGE_EXPANSION.md](docs/COVERAGE_EXPANSION.md). Tests: `npm test` runs the data-integrity and search-regression checks.
 
 To refresh the site's data after changing the research outputs (this replaces the earlier `16_export_web_data.py`, which is kept for reproducibility): `.venv/bin/python exposure_pilot/scripts/15_build_app_data.py && .venv/bin/python exposure_pilot/scripts/28_export_web_v2.py`. Design rationale: [docs/FRONTEND.md](docs/FRONTEND.md).
 

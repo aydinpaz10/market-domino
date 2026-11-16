@@ -19,7 +19,7 @@ export type Pair = {
 };
 export type Meta = {
   suppliers: number; customers: number; relationships: number; pairYears: number; filings: number; textConfirmed: number;
-  companies: number; candidateRows: number; candidateSuppliers: number; eventStudyLinks: number; medianPct: number; over25: number; notInNewest: number; documented: number; documentedSuppliers: number; documentedCustomers: number; indexCompanies: number; filingsSearched: number; v2Included: boolean; v2Pairs: number; statusCounts: Record<string, number>;
+  companies: number; candidateRows: number; candidateSuppliers: number; eventStudyLinks: number; medianPct: number; over25: number; notInNewest: number; searchable: number; screened: number; listedUniverse: number; documented: number; documentedSuppliers: number; documentedCustomers: number; indexCompanies: number; filingsSearched: number; v2Included: boolean; v2Pairs: number; statusCounts: Record<string, number>;
   fyRange: [number, number]; dataThrough: string; industries: string[];
 };
 export type Lead = {

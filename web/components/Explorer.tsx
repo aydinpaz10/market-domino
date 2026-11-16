@@ -24,7 +24,7 @@ export function Explorer({ company, searched = 0 }: { company: Company; searched
     <div className="container-x pt-10">
       <div className="flex flex-wrap items-center gap-2"><span className="num chip chip-brand">{company.ticker}</span>{company.industry && <span className="chip"><span className="h-2 w-2 rounded-full" style={{ background: colorFor(company.industry) }} />{company.industry}</span>}</div>
       <h1 className="mt-3 text-[clamp(2rem,4.2vw,3.2rem)] font-semibold leading-none tracking-[-0.035em]">{company.name}</h1><p className="mt-2 text-sm text-dim">{company.legalName}</p>
-      <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">No relationship with a verified revenue percentage is on file for {company.name}. Here is what is known.</p>
+      <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">No relationship with a verified revenue percentage is on file for {company.name}. It appears because other filings name it, shown below.</p>
       <div className="mt-8"><StatusCards name={company.name} ticker={company.ticker} ss={company.status?.asSupplier ?? "not_researched"} cs={company.status?.asCustomer ?? "searched_none"} searched={searched} /></div>
       <DocumentedSection name={company.name} asCustomer={company.documented?.asCustomer ?? []} asSupplier={company.documented?.asSupplier ?? []} />
     </div>);
@@ -53,6 +53,7 @@ export function Explorer({ company, searched = 0 }: { company: Company; searched
           </div>)}
       </div>
 
+      {mode === "dependents" && company.customers.length === 0 && ["none_found", "insufficient", "not_researched"].includes(company.status?.asSupplier ?? "") && <p className="mt-3 inline-block rounded-lg border border-line bg-surface/60 px-3 py-2 text-xs text-muted">{company.name} appears here because {company.dependents.length} other {company.dependents.length === 1 ? "company discloses" : "companies disclose"} it as a major customer. Its own filings are not the source.</p>}
       <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-muted">
         {mode === "dependents"
           ? <>These {edges.length === 1 ? "company discloses" : `${edges.length} companies disclose`} <b className="text-fg">{company.name}</b> as a major customer in their SEC filings. Each node is a supplier; the closer to the center, the larger the share of <i>its own</i> revenue that comes from {company.name}.</>

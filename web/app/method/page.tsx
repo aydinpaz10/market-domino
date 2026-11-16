@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Coverage and method", description: "
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (<section className="mt-12"><h2 className="text-xl font-semibold tracking-tight">{title}</h2><div className="mt-4 space-y-4 text-[15px] leading-relaxed text-muted">{children}</div></section>);
 
 export default function Page() {
-  const m = getMeta(); const sc = m.statusCounts;
+  const m = getMeta();
   const tiers = [
     ["Verified · text-confirmed", "chip-ok", "XBRL tag, plus the customer’s name and the same percentage found together in the filing text", "Reviewed: 29 of 34 correct before fixes; the errors were mostly a fiscal-year labeling bug that is now fixed", "Explorer, screener, simulator"],
     ["Verified · read from text", "chip-ok", "A sentence in the filing text names the customer and gives its share of revenue; the sentence is shown", "Fresh sample 24 of 24, earlier 26 of 30 (pooled 93%)", "Explorer, screener, simulator"],
@@ -19,17 +19,14 @@ export default function Page() {
     <>
       <PageHeader eyebrow="Coverage and method" title="What this covers, and what it can’t tell you.">Plain answers about where the numbers come from, how accurate they are, and what each status on a company page means.</PageHeader>
       <div className="container-x max-w-4xl">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{[[m.relationships, "verified relationships"], [m.documented, "documented links"], [m.indexCompanies.toLocaleString(), "searchable companies"], [m.filingsSearched.toLocaleString(), "annual reports searched"]].map(([v, l]) => (<div key={String(l)} className="card px-5 py-4"><div className="num text-3xl font-semibold">{v}</div><div className="mt-1 text-sm text-muted">{l}</div></div>))}</div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{[[m.relationships, "verified relationships"], [m.documented, "documented links"], [m.searchable.toLocaleString(), "searchable companies"], [m.filingsSearched.toLocaleString(), "annual reports read"]].map(([v, l]) => (<div key={String(l)} className="card px-5 py-4"><div className="num text-3xl font-semibold">{v}</div><div className="mt-1 text-sm text-muted">{l}</div></div>))}</div>
 
-        <Section title="Every search ends in an answer">
-          <p>You can search any Nasdaq or NYSE company. If we have relationships for it, you see them. If not, you see one of these statuses, so an empty result never looks like a bug:</p>
-          <div className="card overflow-x-auto"><table className="table-x min-w-[640px]"><thead><tr><th>Status</th><th>Companies</th><th>What it means</th></tr></thead><tbody>
-            <tr><td><span className="chip chip-ok">Verified</span></td><td className="num">{sc.verified}</td><td className="text-muted">At least one relationship with a revenue percentage tied to a filing.</td></tr>
-            <tr><td><span className="chip chip-brand">Documented</span></td><td className="num">{sc.documented}</td><td className="text-muted">Named in a filing as a customer, but no revenue percentage we could verify.</td></tr>
-            <tr><td><span className="chip chip-warn">Limited disclosure</span></td><td className="num">{sc.insufficient}</td><td className="text-muted">We processed its annual report. It reports customer concentration but does not name the customers (“Customer A”), or the names could not be matched to a listed company.</td></tr>
-            <tr><td><span className="chip">None found</span></td><td className="num">{sc.none_found}</td><td className="text-muted">We processed its annual report and found no disclosure naming a customer with a revenue share. Usually no single customer is large enough to be reported.</td></tr>
-            <tr><td><span className="chip">Not yet researched</span></td><td className="num">{sc.not_researched}</td><td className="text-muted">We have not processed its filings. This is a gap in our work, not evidence about the company.</td></tr></tbody></table></div>
-          <p>For “who depends on this company?”, the answer comes from <i>other</i> companies’ filings. We searched {m.filingsSearched.toLocaleString()} annual reports, so “no supplier disclosures found” means none in those reports, not none anywhere.</p></Section>
+        <Section title="What appears in search">
+          <p>Search lists a company only if Market Domino holds <b className="text-fg">at least one verified relationship or one documented named-customer relationship</b> involving it, as supplier or as customer. Companies with no such evidence are researched internally but never shown, so every result has a filing behind it. Unverified leads never make a company searchable.</p>
+          <div className="grid grid-cols-3 gap-3"><div className="card px-5 py-4"><div className="num text-3xl font-semibold text-ok">{m.searchable.toLocaleString()}</div><div className="mt-1 text-sm text-muted">companies searchable (have evidence)</div></div>
+            <div className="card px-5 py-4"><div className="num text-3xl font-semibold">{m.screened.toLocaleString()}</div><div className="mt-1 text-sm text-muted">companies screened (own annual report read)</div></div>
+            <div className="card px-5 py-4"><div className="num text-3xl font-semibold text-muted">{m.listedUniverse.toLocaleString()}</div><div className="mt-1 text-sm text-muted">listed companies in the research universe</div></div></div>
+          <p>A company can appear because <i>other</i> companies disclose it. Walmart, for example, is searchable because suppliers name it as a major customer in their filings, even though Walmart’s own annual report names no customers with revenue shares. “Screened” counts annual reports we read ourselves; “searchable” also includes companies found only through other companies’ filings.</p></Section>
 
         <Section title="Three kinds of evidence, kept apart">
           <div className="card overflow-x-auto"><table className="table-x min-w-[820px]"><thead><tr><th>Level</th><th>How it was established</th><th>Measured accuracy</th><th>Used in</th></tr></thead>
@@ -48,7 +45,7 @@ export default function Page() {
           <ul className="list-disc space-y-2 pl-5 marker:text-dim">
             <li><b className="text-fg">Only large customers appear.</b> Disclosure starts around 10% of revenue, and many companies anonymize customers. A customer missing here is <i>not</i> zero exposure.</li>
             <li><b className="text-fg">Coverage is partial and we measure it.</b> On an independent benchmark of known supply links, about half are captured as verified relationships, and just over half including documented links. Large companies rarely name customers at all, so most of their relationships can only be found in smaller companies’ filings.</li>
-            <li><b className="text-fg">{m.statusCounts.not_researched.toLocaleString()} listed companies are not yet researched.</b> Searching one shows that status rather than implying nothing exists.</li>
+            <li><b className="text-fg">Searchable is not the same as screened.</b> {(m.listedUniverse - m.screened).toLocaleString()} listed companies have not had their own annual report read; they appear only if other companies’ filings name them.</li>
             <li><b className="text-fg">Fiscal-year labels</b> use the period-end year, except 52/53-week years ending in the first days of January, which are labeled with the prior year as companies do.</li>
             <li><b className="text-fg">Gaps in a trend</b> usually mean the customer fell below the threshold that year. {m.notInNewest} relationships have no row in the supplier’s newest filing and are flagged.</li>
             <li>The shock simulator is first-order arithmetic. It is not a forecast and says nothing about stock prices.</li></ul></Section>

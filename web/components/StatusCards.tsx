@@ -4,9 +4,9 @@ import type { RoleStatus } from "@/lib/types";
 const SUPPLIER: Record<string, { tone: string; title: string; body: (n: string) => string }> = {
   verified: { tone: "text-ok", title: "Verified relationships", body: (n) => `${n} discloses customers that appear in the verified set.` },
   documented: { tone: "text-brand", title: "Documented relationships only", body: (n) => `${n} names customers in its filing, but not with a revenue percentage we could verify.` },
-  insufficient: { tone: "text-warn", title: "Researched: limited disclosure", body: (n) => `${n} reports customer concentration, but does not name the customers (for example “Customer A”) or the names could not be matched to a listed company. We do not show anonymous relationships.` },
-  none_found: { tone: "text-muted", title: "Researched: no relationships found", body: (n) => `We processed ${n}’s latest annual report and found no disclosure naming a customer with a revenue share. That usually means no single customer is large enough to be reported, not that it has no customers.` },
-  not_researched: { tone: "text-dim", title: "Not yet researched", body: (n) => `We have not processed ${n}’s filings yet. Nothing here means nothing is known to us, not that there is nothing to find.` },
+  insufficient: { tone: "text-warn", title: "Limited disclosure", body: (n) => `${n} reports customer concentration, but does not name the customers (for example “Customer A”) or the names could not be matched to a listed company. We do not show anonymous relationships.` },
+  none_found: { tone: "text-muted", title: "Own filing names no customers", body: (n) => `${n}’s latest annual report names no customers with a revenue share, which is typical of large, diversified companies. The relationships shown here come from other companies’ filings.` },
+  not_researched: { tone: "text-dim", title: "Own filing not read", body: (n) => `We have not read ${n}’s own annual report. What appears here comes from other companies’ filings.` },
 };
 const CUSTOMER: Record<string, { tone: string; title: string; body: (n: string, k: number) => string }> = {
   verified: { tone: "text-ok", title: "Verified relationships", body: (n) => `Other companies disclose ${n} as a major customer in the verified set.` },
