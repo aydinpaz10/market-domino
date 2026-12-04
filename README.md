@@ -2,7 +2,7 @@
 
 **Who depends on this company?** Market Domino maps the customer relationships that public companies disclose in their SEC 10-K filings: which supplier gets what share of its revenue from which customer, how that changed over time, and the exact filing behind every number. It also includes a pre-registered event study asking whether one firm's earnings news predicts its linked firms' stock returns (it does not).
 
-> Independent research project, not investment advice. Nothing here predicts stock prices. The repository is private and the site is **not deployed**.
+> Independent research project, not investment advice. Nothing here predicts stock prices. Live site: https://aydinpaz10.github.io/market-domino/
 
 ## What is in it
 
@@ -22,14 +22,14 @@ Every figure below is generated from the exported site data by `exposure_pilot/s
 <!-- STATS:START -->
 | Statistic | Value |
 |---|---|
-| Verified relationships | 321 |
-| Verified pair-years of data | 688 |
-| SEC filings behind verified relationships | 209 |
-| Companies with verified relationships | 327 |
+| Verified relationships | 320 |
+| Verified pair-years of data | 687 |
+| SEC filings behind verified relationships | 208 |
+| Companies with verified relationships | 326 |
 | Documented links (no percentage) | 127 |
 | Companies with documented links | 149 |
-| Searchable companies | 429 |
-| Unverified leads | 155 pairs (303 rows) |
+| Searchable companies | 428 |
+| Unverified leads | 156 pairs (304 rows) |
 | Listed companies screened | 4,171 of 5,679 |
 | Annual reports read in total | 4,801 |
 | Event-study supply links | 101 |
@@ -141,7 +141,7 @@ docs/                   methodology, paper, results, coverage report, generated 
 
 ## Deployment status
 
-Not deployed; no public URL exists. The site is a static export that any static host can serve; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for readiness notes and the launch checklist. Sub-path hosting is supported with `NEXT_PUBLIC_BASE_PATH`.
+The site is a static export deployed to GitHub Pages by [.github/workflows/pages.yml](.github/workflows/pages.yml) on every push to `main`: https://aydinpaz10.github.io/market-domino/. Any other static host also works (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)); sub-path hosting uses `NEXT_PUBLIC_BASE_PATH`.
 
 ## Data and attribution
 
